@@ -18,13 +18,11 @@
         </ObjectDataProvider>
     </Window.Resources>
 
-
-
     <DockPanel>
         <TextBlock DockPanel.Dock="Top" Text="Add New Payment" Background="Azure"/>
         <WrapPanel HorizontalAlignment="Right" DockPanel.Dock="Bottom">
             <Button Click="HandleAddPaymentClick" Content="Add Payment"/>
-            <Button Content="Cancel"/>
+            <Button Click="HandleCancelClick" Content="Cancel"/>
         </WrapPanel>
 
         <Grid>

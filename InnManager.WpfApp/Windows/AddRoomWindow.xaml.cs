@@ -23,11 +23,12 @@ namespace InnManager.WpfApp
             InitializeComponent();
         }
 
+        public void HandleCancelClick(object? sender, RoutedEventArgs e)
+        {
+            Close();
+        }
 
-
-
-
-        public void HandleAddRoom(object sender, RoutedEventArgs e)
+        public void HandleAddRoomClick(object sender, RoutedEventArgs e)
         {
             if (int.TryParse(FloorInput.Text, out int floorNum)
                 && decimal.TryParse(RateInput.Text, out decimal rate)

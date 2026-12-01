@@ -24,7 +24,7 @@
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
             <Button Click="HandleAddGuestClick" Content="Add Guest"/>
-            <Button Content="Cancel"/>
+            <Button Click="HandleCancelClick" Content="Cancel"/>
         </WrapPanel>
         
         <Grid>

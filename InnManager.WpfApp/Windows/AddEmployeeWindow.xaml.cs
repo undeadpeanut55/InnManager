@@ -24,6 +24,11 @@ namespace InnManager.WpfApp.Windows
             StatusInput.ItemsSource = new List<string> { "Active", "Inactive" };
         }
 
+        public void HandleCancelClick(object? sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
         public void HandleAddEmployeeClick(object sender, RoutedEventArgs e)
         {
             if (DataContext is Hotel hotel)

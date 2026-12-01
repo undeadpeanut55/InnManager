@@ -23,6 +23,11 @@ namespace InnManager.WpfApp.Windows
             InitializeComponent();
         }
 
+        public void HandleCancelClick(object? sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
         public void HandleAddPaymentClick(object sender, RoutedEventArgs e)
         {
             if (DataContext is Hotel hotel

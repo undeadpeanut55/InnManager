@@ -13,8 +13,8 @@
     <DockPanel>
         <TextBlock Text="New Reservation" FontWeight="Bold" FontSize="25" Background="Azure" DockPanel.Dock="Top"/>
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Click="HandleAddAreservation" Content="Create Reservation"/>
-            <Button Content="Cancel"/>
+            <Button Click="HandleAddReservationClick" Content="Create Reservation"/>
+            <Button Click="HandleCancelClick" Content="Cancel"/>
         </WrapPanel>
         <Grid>
             <Grid.ColumnDefinitions>

@@ -10,7 +10,7 @@
         <TextBlock Background="Azure" Text="Add new Housekeeping Task" DockPanel.Dock="Top"/>
         <WrapPanel HorizontalAlignment="Right" DockPanel.Dock="Bottom">
             <Button Click="HandleAddTaskClick" Content="Add Task"/>
-            <Button Content="Cancel"/>
+            <Button Click="HandleCancelClick" Content="Cancel"/>
         </WrapPanel>
         <Grid>
             <Grid.ColumnDefinitions>

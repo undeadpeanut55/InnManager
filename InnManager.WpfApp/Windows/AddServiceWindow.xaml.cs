@@ -22,8 +22,12 @@ namespace InnManager.WpfApp.Windows
             InitializeComponent();
         }
 
+        public void HandleCancelClick(object? sender, RoutedEventArgs e)
+        {
+            Close();
+        }
 
-        public void HandleAddService(object sender, RoutedEventArgs e)
+        public void HandleAddServiceClick(object sender, RoutedEventArgs e)
         {
             if (decimal.TryParse(PriceInput.Text, out var price))
             {

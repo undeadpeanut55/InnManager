@@ -18,16 +18,12 @@
     </Window.Resources>
 
 
-
-
-
-
     <DockPanel>
         <TextBlock DockPanel.Dock="Top" Background="Azure" Text="Add New Service"/>
 
         <WrapPanel HorizontalAlignment="Right" DockPanel.Dock="Bottom">
-            <Button Click="HandleAddService" Content="Add Service"/>
-            <Button Content="Cancel"/>
+            <Button Click="HandleAddServiceClick" Content="Add Service"/>
+            <Button Click="HandleCancelClick" Content="Cancel"/>
         </WrapPanel>
 
         <Grid>

@@ -11,8 +11,8 @@
         <TextBlock Background="Azure" Text="Add New Invoice" DockPanel.Dock="Top"/>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Click="HandleCreateInvoice" Content="Create Invoice"/>
-            <Button Content="Cancel"/>
+            <Button Click="HandleCreateInvoiceClick" Content="Create Invoice"/>
+            <Button Click="HandleCancelClick" Content="Cancel"/>
         </WrapPanel>
 
         <Grid>

@@ -24,6 +24,11 @@ namespace InnManager.WpfApp.Windows
             InitializeComponent();
         }
 
+        public void HandleCancelClick(object? sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
         public void HandleReservationSelected(object? sender, RoutedEventArgs e)
         {
             if (ReservationInput.SelectedItem is InnManager.Reservations.Reservation res && 
@@ -43,9 +48,7 @@ namespace InnManager.WpfApp.Windows
             }
         }
 
-
-
-        public void HandleCreateInvoice(object? sender, RoutedEventArgs e)
+        public void HandleCreateInvoiceClick(object? sender, RoutedEventArgs e)
         {
 
 

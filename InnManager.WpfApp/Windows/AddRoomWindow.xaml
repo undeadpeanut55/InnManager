@@ -22,13 +22,11 @@
         </ObjectDataProvider>
     </Window.Resources>
 
-
-
     <DockPanel>
         <TextBlock DockPanel.Dock="Top" Background="LightBlue">Add New Room</TextBlock>
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Click="HandleAddRoom" Height="25" Content="Add Room"/>
-            <Button Height="25" Content="Cancel"/>
+            <Button Click="HandleAddRoomClick" Height="25" Content="Add Room"/>
+            <Button Click="HandleCancelClick" Height="25" Content="Cancel"/>
         </WrapPanel>
         <Grid>
             <Grid.ColumnDefinitions>

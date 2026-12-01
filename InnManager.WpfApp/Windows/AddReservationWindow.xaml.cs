@@ -26,14 +26,17 @@ namespace InnManager.WpfApp.Windows
             InitializeComponent();
         }
 
-        public void HandleAddAreservation(object? sender, RoutedEventArgs e)
+        public void HandleCancelClick(object? sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        public void HandleAddReservationClick(object? sender, RoutedEventArgs e)
         {
             if (GuestInput.SelectedItem is Guest guest
                 && int.TryParse(NumberOfGuestsInput.Text, out int numGuests)
                 && RoomInput.SelectedItem is Room room)
             {
-
-
                 var res = new Reservation()
                 {
                     GuestName = guest.FirstName + " " + guest.LastName,

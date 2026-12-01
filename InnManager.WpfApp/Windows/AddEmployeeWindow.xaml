@@ -22,7 +22,7 @@
         <TextBlock Background="Azure" Text="Add New Employee" DockPanel.Dock="Top"/>
         <WrapPanel HorizontalAlignment="Right" DockPanel.Dock="Bottom">
             <Button Click="HandleAddEmployeeClick" Content="Add Employee"/>
-            <Button Content="Cancel"/>
+            <Button Click="HandleCancelClick" Content="Cancel"/>
         </WrapPanel>
 
         <Grid>

@@ -23,6 +23,11 @@ namespace InnManager.WpfApp.Windows
             StatusInput.ItemsSource = new List<string> { "Completed", "Not Completed" };
         }
 
+        public void HandleCancelClick(object? sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
         public void HandleAddTaskClick(object? sender, RoutedEventArgs e)
         {
             if (DataContext is Hotels.Hotel hotel)

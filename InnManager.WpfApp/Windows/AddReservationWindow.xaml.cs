@@ -33,34 +33,101 @@ namespace InnManager.WpfApp.Windows
 
         public void HandleAddReservationClick(object? sender, RoutedEventArgs e)
         {
-            if (GuestInput.SelectedItem is Guest guest
-                && int.TryParse(NumberOfGuestsInput.Text, out int numGuests)
-                && RoomInput.SelectedItem is Room room)
+            if (DataContext is Hotel hotel)
             {
-                var res = new Reservation()
+                if (GuestInput.SelectedItem is Guest guest)
                 {
-                    GuestName = guest.FirstName + " " + guest.LastName,
-                    NumberOfGuests = numGuests,
-                    RoomNumber = room.RoomNumber,
-                    CheckInDate = CheckInDateInput.SelectedDate ?? DateTime.Now,
-                    CheckOutDate = CheckOutDateInput.SelectedDate ?? DateTime.Now,
-                    ReservationNumber = "RES-"+guest.GuestID.Substring(4) + "-" + room.RoomNumber,
-                    Rate = room.NightlyRate
-                };
+                    if (RoomInput.SelectedItem is Room room)
+                    {
+                        int numGuests;
+                        if (GuestNumValidation(NumberOfGuestsInput.Text, out numGuests))
+                        {
+                            if (numGuests > room.Capacity)
+                            {
+                                OpenInvalidDataWindow("Number of Guests is Too High");
+                                return;
+                            }
 
-                if(!string.Equals(StatusInput.SelectedValue.ToString(), "Pending"))
-                {
-                    res.IsConfirmed = true;
+                            if (CheckInDateInput.SelectedDate is DateTime inDate)
+                            {
+                                if (CheckOutDateInput.SelectedDate is DateTime outDate)
+                                {
+                                    if (inDate > outDate)
+                                    {
+                                        OpenInvalidDataWindow("Check In Date is later than Check Out Date");
+                                        return;
+                                    }
+
+                                    var res = new Reservation()
+                                    {
+                                        GuestName = guest.FirstName + " " + guest.LastName,
+                                        NumberOfGuests = numGuests,
+                                        RoomNumber = room.RoomNumber,
+                                        CheckInDate = inDate,
+                                        CheckOutDate = outDate,
+                                        ReservationNumber = "RES-" + guest.GuestID.Substring(4) + "-" + room.RoomNumber,
+                                        Rate = room.NightlyRate
+                                    };
+
+                                    if (!string.Equals(StatusInput.SelectedValue.ToString(), "Pending", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        res.IsConfirmed = true;
+                                    }
+
+                                    hotel.Reservations.Add(res);
+                                    Close();
+                                }
+                                else
+                                {
+                                    OpenInvalidDataWindow("Check Out Date is Invalid");
+                                    return;
+                                }
+                            }
+                            else
+                            {
+                                OpenInvalidDataWindow("Check In Date is Invalid");
+                                return;
+                            }
+                        }
+                        else
+                        {
+                            OpenInvalidDataWindow("Number of Guests is Invalid");
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        OpenInvalidDataWindow("No Room Selected");
+                        return;
+                    }
                 }
-
-                if(DataContext is Hotel hotel)
+                else
                 {
-                    hotel.Reservations.Add(res);
+                    OpenInvalidDataWindow("No Guest Selected");
+                    return;
                 }
-
+            }
+            else
+            {
+                OpenInvalidDataWindow("No Hotel Assigned");
                 Close();
             }
         }
-        
+
+        public bool GuestNumValidation(string input, out int result)
+        {
+            if (int.TryParse(input, out result)
+                && result > 0)
+                return true;
+            else
+                return false;
+        }
+
+        public void OpenInvalidDataWindow(string descriptionText)
+        {
+            var invalidDataWin = new DataInvalidWindow();
+            invalidDataWin.DescriptionBlock.Text = descriptionText;
+            invalidDataWin.ShowDialog();
+        }
     }
 }

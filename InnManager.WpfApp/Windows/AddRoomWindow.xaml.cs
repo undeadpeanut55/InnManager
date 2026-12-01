@@ -1,4 +1,5 @@
 ﻿using InnManager.Enums;
+using InnManager.WpfApp.Windows;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -30,34 +31,88 @@ namespace InnManager.WpfApp
 
         public void HandleAddRoomClick(object sender, RoutedEventArgs e)
         {
-            if (int.TryParse(FloorInput.Text, out int floorNum)
-                && decimal.TryParse(RateInput.Text, out decimal rate)
-                && int.TryParse(CapacityInput.Text, out int capacity))
+            if (DataContext is InnManager.Hotels.Hotel hotel)
             {
+                int capacity;
 
-
-
-
-                if (DataContext is InnManager.Hotels.Hotel hotel)
+                if (!CapacityValidation(CapacityInput.Text, out capacity))
                 {
-                    var r = new InnManager.Rooms.Room()
-                    {
-                        RoomNumber = RoomNumberInput.Text,
-                        RoomType = (RoomType)RoomTypeInput.SelectedItem,
-                        Floor = floorNum,
-                        NightlyRate = rate,
-                        Capacity = capacity,
-                        Status = (RoomStatus)StatusInput.SelectedItem,
-                        IsClean = IsCleanCheckBox.IsChecked ?? false,
-                        HasBalcony = HasBalconyCheckBox.IsChecked ?? false
-                    };
-                    r.PropertyChanged += hotel.HandleRoomPropertyChange;
-                    hotel.Rooms.Add(r);
+                    var invalidDataWin = new DataInvalidWindow();
+                    invalidDataWin.DescriptionBlock.Text = "Capacity Invalid";
+                    invalidDataWin.ShowDialog();
+                    return;
                 }
-                this.Close();
+
+                decimal rate;
+
+                if (!RateValidation(RateInput.Text, out rate))
+                {
+                    var invalidDataWin = new DataInvalidWindow();
+                    invalidDataWin.DescriptionBlock.Text = "Rate Invalid";
+                    invalidDataWin.ShowDialog();
+                    return;
+                }
+
+                int floorNum;
+                
+                if(!FloorNumValidation(FloorInput.Text, out floorNum))
+                {
+                    var invalidDataWin = new DataInvalidWindow();
+                    invalidDataWin.DescriptionBlock.Text = "Floor Number Invalid";
+                    invalidDataWin.ShowDialog();
+                    return;
+                }
+
+                var room = new InnManager.Rooms.Room()
+                {
+                    RoomNumber = RoomNumberInput.Text,
+                    RoomType = (RoomType)RoomTypeInput.SelectedItem,
+                    Floor = floorNum,
+                    NightlyRate = rate,
+                    Capacity = capacity,
+                    Status = (RoomStatus)StatusInput.SelectedItem,
+                    IsClean = IsCleanCheckBox.IsChecked ?? false,
+                    HasBalcony = HasBalconyCheckBox.IsChecked ?? false
+                };
+                room.PropertyChanged += hotel.HandleRoomPropertyChange;
+                hotel.Rooms.Add(room);
+                Close();
+            }
+            else
+            {
+                var invalidDataWin = new DataInvalidWindow();
+                invalidDataWin.DescriptionBlock.Text = "No Hotel Assigned";
+                invalidDataWin.ShowDialog();
+                Close();
             }
 
         }
 
+        private bool CapacityValidation(string input, out int result)
+        {
+            if(int.TryParse(input, out result)
+                && result > 0)
+                return true;
+            else
+                return false;
+        }
+
+        private bool RateValidation(string input, out decimal result)
+        {
+            if(decimal.TryParse(input, out result)
+                && result > 0)
+                return true;
+            else
+                return false;
+        }
+
+        private bool FloorNumValidation(string inputText, out int result)
+        {
+            if (int.TryParse(inputText, out result)
+                && result >0)
+                return true;
+            else
+                return false;
+        }
     }
 }

@@ -82,7 +82,13 @@
                 </DataGrid.Columns>
             </DataGrid>
 
-            <TextBlock Grid.ColumnSpan="8" Grid.Row="2" Text="Total Guests: 0"/>
+            <TextBlock Grid.ColumnSpan="8" Grid.Row="2">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="{}Total Guests: {0}">
+                        <Binding Path="Guests.Count"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
 
         </Grid>
 

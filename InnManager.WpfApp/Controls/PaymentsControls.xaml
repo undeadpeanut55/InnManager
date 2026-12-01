@@ -78,7 +78,13 @@
 
             </DataGrid>
 
-            <TextBlock Grid.ColumnSpan="8" Grid.Row="2" Text="Total Payments: 0"/>
+            <TextBlock Grid.ColumnSpan="8" Grid.Row="2">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="{}Total Payments: {0}">
+                        <Binding Path="Payments.Count"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
 
         </Grid>
 

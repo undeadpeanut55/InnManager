@@ -77,10 +77,80 @@ namespace InnManager.WpfApp
                 HasBalcony = false
             };
 
+            var service = new Services.Service
+            {
+                ServiceName = "SomeService",
+                Price = 25.00m,
+                Description = "Some service for testing.",
+                IsAvailable = true,
+                Category = Enums.ServiceCategory.Miscellaneous
+            };
 
+            var reservation = new Reservations.Reservation
+            {
+                GuestName = "Brody Groom",
+                NumberOfGuests = 1,
+                RoomNumber = "101",
+                CheckInDate = new DateTime(2026,12,1),
+                CheckOutDate = new DateTime(2026,12,8),
+                ReservationNumber = "RES-Gr-890-101",
+                Rate = 100,
+                IsConfirmed = true
+            };
+
+            var employee = new Employees.Employee
+            {
+                FirstName = "Kayla",
+                LastName = "Armendarez",
+                Email = "undeadpeanut55@gmail.com",
+                PhoneNumber = "6204401557",
+                Position = Enums.EmployeePosition.Manager,
+                HireDate = new DateTime(2026,12,1),
+                EmployeeID = "",
+                IsActive = true
+            };
+
+            var task = new Housekeeping.HousekeepingTask
+            {
+                Description = "Some task for testing.",
+                RoomNumber = "101",
+                ScheduledDate = new DateTime(2026,12,8),
+                AssignedStaff = "Kayla Armendarez",
+                IsCompleted = false,
+            };
+
+            var invoice = new Billing.Invoice
+            {
+                InvoiceNumber = "INV-Gr-890-101",
+                InvoiceDate = new DateTime(2026,12,1),
+                GuestName = "Brody Groom",
+                RoomNumber = "101",
+                DueDate = new DateTime(2026,12,8)
+            };
+            invoice.BillingRecords.Add(new Billing.Charge { Category = Enums.ChargeCategory.Room, Amount = reservation.TotalAmount, IsProcessed = true, Date = new DateTime(2026, 12, 1), Description = "Charge for the test data" });
+
+            var payment = new Billing.Payment
+            {
+                Amount = 200m,
+                Date = new DateTime(2026,12,1),
+                PaymentMethod = Enums.PaymentMethod.DebitCard,
+                IsProcessed = true,
+                ReferenceNumber = "PAY-Gr-890-DC",
+                Description="Some payment used for testing."
+            };
+            invoice.BillingRecords.Add(payment);
+
+            hotel.Payments.Add(payment);
+            hotel.Invoices.Add(invoice);
+            hotel.HousekeepingTasks.Add(task);
+            hotel.Employees.Add(employee);
+            hotel.Reservations.Add(reservation);
+            hotel.Services.Add(service);
             hotel.Guests.Add(guest);
             hotel.Rooms.Add(room);
 
+
+            //*******************************************//
         }
 
         /// <summary>

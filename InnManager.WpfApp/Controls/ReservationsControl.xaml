@@ -75,7 +75,13 @@
                 </DataGrid.Columns>
             </DataGrid>
 
-            <TextBlock Grid.ColumnSpan="8" Grid.Row="2" Text="Total Reservations: 0"/>
+            <TextBlock Grid.ColumnSpan="8" Grid.Row="2" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="{}Total Reservations: {0}">
+                        <Binding Path="Reservations.Count"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
 
         </Grid>
 

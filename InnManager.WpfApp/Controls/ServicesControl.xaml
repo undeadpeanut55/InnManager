@@ -70,7 +70,13 @@
                 </DataGrid.Columns>
             </DataGrid>
 
-            <TextBlock Grid.ColumnSpan="8" Grid.Row="2" Text="Total Services: 0"/>
+            <TextBlock Grid.ColumnSpan="8" Grid.Row="2" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="{}Total Services: {0}">
+                        <Binding Path="Services.Count"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
 
         </Grid>
 

@@ -29,9 +29,21 @@ namespace InnManager.WpfApp.Windows
 
         public void HandleAddServiceClick(object sender, RoutedEventArgs e)
         {
-            if (decimal.TryParse(PriceInput.Text, out var price))
+            if (DataContext is InnManager.Hotels.Hotel hotel)
             {
+                decimal price;
 
+                if (!decimal.TryParse(PriceInput.Text, out price) || price <= 0m)
+                {
+                    OpenInvalidDataWindow("Invalid Price.");
+                    return;
+                }
+
+                if (NameInput.Text.IsWhiteSpace())
+                {
+                    OpenInvalidDataWindow("Invalid Service Name.");
+                    return;
+                }
 
                 var service = new InnManager.Services.Service()
                 {
@@ -42,13 +54,22 @@ namespace InnManager.WpfApp.Windows
                     Category = (InnManager.Enums.ServiceCategory)CategoryInput.SelectedItem
                 };
 
-                if (DataContext is InnManager.Hotels.Hotel hotel)
-                {
-                    hotel.Services.Add(service);
+                hotel.Services.Add(service);
 
-                    Close();
-                }
             }
+            else
+            {
+                OpenInvalidDataWindow("No Hotel Assigned.");
+            }
+            Close();
         }
+
+        public void OpenInvalidDataWindow(string descriptionText)
+        {
+            var invalidDataWin = new DataInvalidWindow();
+            invalidDataWin.DescriptionBlock.Text = descriptionText;
+            invalidDataWin.ShowDialog();
+        }
+
     }
 }

@@ -36,29 +36,67 @@ namespace InnManager.WpfApp.Windows
 
                 if (PositionInput.SelectedItem is Enums.EmployeePosition position)
                 {
-
-                    var employee = new Employees.Employee
+                    if (FirstNameInput.Text.IsWhiteSpace())
                     {
-                        FirstName = FirstNameInput.Text,
-                        LastName = LastNameInput.Text,
-                        Email = EmailInput.Text,
-                        PhoneNumber = PhoneInput.Text,
-                        Position = position,
-                        HireDate = HireDateInput.SelectedDate ?? DateTime.Now,
-                        EmployeeID = ""
-                    };
+                        OpenInvalidDataWindow("Invalid First Name.");
+                        return;
+                    }
 
-                    if(string.Equals((string)StatusInput.SelectedItem, "Active"))
+                    if (LastNameInput.Text.IsWhiteSpace())
                     {
-                        employee.IsActive = true;
-                    }else employee.IsActive = false;
+                        OpenInvalidDataWindow("Invalid Last Name.");
+                        return;
+                    }
 
-                    hotel.Employees.Add(employee);
+                    if (EmailInput.Text.IsWhiteSpace())
+                    {
+                        OpenInvalidDataWindow("Invalid Email.");
+                        return;
+                    }
+
+                    if (PhoneInput.Text.IsWhiteSpace())
+                    {
+                        OpenInvalidDataWindow("Invalid Phone Number.");
+                        return;
+                    }
+
+                    if (HireDateInput.SelectedDate is DateTime hireDate)
+                    {
 
 
-                    Close();
+                        var employee = new Employees.Employee
+                        {
+                            FirstName = FirstNameInput.Text,
+                            LastName = LastNameInput.Text,
+                            Email = EmailInput.Text,
+                            PhoneNumber = PhoneInput.Text,
+                            Position = position,
+                            HireDate = hireDate,
+                            EmployeeID = FirstNameInput.Text + " - " + LastNameInput.Text
+                        };
+
+                        if (string.Equals((string)StatusInput.SelectedItem, "Active"))
+                        {
+                            employee.IsActive = true;
+                        }
+                        else { employee.IsActive = false; }
+
+                        hotel.Employees.Add(employee);
+
+                    }
+                    else { OpenInvalidDataWindow("Invalid Hire Date Selected."); return; }
                 }
+                else { OpenInvalidDataWindow("Invalid Position Selected."); return; }
             }
+            else { OpenInvalidDataWindow("No Hotel Assigned."); }
+            Close();
+        }
+
+        public void OpenInvalidDataWindow(string descriptionText)
+        {
+            var invalidDataWin = new DataInvalidWindow();
+            invalidDataWin.DescriptionBlock.Text = descriptionText;
+            invalidDataWin.ShowDialog();
         }
     }
 }

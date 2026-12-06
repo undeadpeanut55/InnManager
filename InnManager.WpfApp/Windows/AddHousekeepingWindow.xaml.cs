@@ -32,30 +32,45 @@ namespace InnManager.WpfApp.Windows
         {
             if (DataContext is Hotels.Hotel hotel)
             {
-                if (RoomInput.SelectedItem is Rooms.Room room
-                    && EmployeeInput.SelectedItem is Employees.Employee employee)
+                if (RoomInput.SelectedItem is Rooms.Room room)
                 {
-                    var task = new Housekeeping.HousekeepingTask
+                    if (EmployeeInput.SelectedItem is Employees.Employee employee)
                     {
-                        Description = DescriptionInput.Text,
-                        RoomNumber = room.RoomNumber,
-                        ScheduledDate = DateInput.SelectedDate ?? DateTime.Now,
-                        AssignedStaff = employee.FirstName + " " + employee.LastName
-                    };
+                        if (DateInput.SelectedDate is DateTime date)
+                        {
+                            var task = new Housekeeping.HousekeepingTask
+                            {
+                                Description = DescriptionInput.Text,
+                                RoomNumber = room.RoomNumber,
+                                ScheduledDate = date,
+                                AssignedStaff = employee.FirstName + " " + employee.LastName
+                            };
 
-                    if (StatusInput.SelectedIndex == 1)
-                    {
-                        task.IsCompleted = false;
+                            if (StatusInput.Text.Equals("Not Completed"))
+                            {
+                                task.IsCompleted = false;
+                            }
+                            else task.IsCompleted = true;
+
+                            hotel.HousekeepingTasks.Add(task);
+                        }
+                        else { OpenInvalidDataWindow("Invalid Date Selected.");return; }
                     }
-                    else task.IsCompleted = true;
-
-                    hotel.HousekeepingTasks.Add(task);
+                    else { OpenInvalidDataWindow("Invalid Employee Selected."); return; }
                 }
+                else { OpenInvalidDataWindow("Invalid Room Selected.");return; }
 
 
 
-                Close();
             }
+            else { OpenInvalidDataWindow("No Hotel Assigned."); }
+                Close();
+        }
+        public void OpenInvalidDataWindow(string descriptionText)
+        {
+            var invalidDataWin = new DataInvalidWindow();
+            invalidDataWin.DescriptionBlock.Text = descriptionText;
+            invalidDataWin.ShowDialog();
         }
     }
 }

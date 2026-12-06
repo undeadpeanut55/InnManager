@@ -30,41 +30,54 @@ namespace InnManager.WpfApp.Windows
 
         public void HandleAddPaymentClick(object sender, RoutedEventArgs e)
         {
-            if (DataContext is Hotel hotel
-                && InvoiceInput.SelectedItem is InnManager.Billing.Invoice invoice
-                && PaymentMethodInput.SelectedItem is InnManager.Enums.PaymentMethod paymentMethod)
+            if (DataContext is Hotel hotel)
             {
-
-                if (decimal.TryParse(AmountInput.Text, out decimal amount))
+                if (InvoiceInput.SelectedItem is InnManager.Billing.Invoice invoice)
                 {
-
-                    var payment = new InnManager.Billing.Payment
+                    if (PaymentMethodInput.SelectedItem is InnManager.Enums.PaymentMethod paymentMethod)
                     {
-                        Amount = amount,
-                        Date = PaymentDateInput.SelectedDate ?? DateTime.Now,
-                        PaymentMethod = paymentMethod,
-                        IsProcessed = true
-                    };
+                        if (decimal.TryParse(AmountInput.Text, out decimal amount) && amount > 0)
+                        {
+                            if (PaymentDateInput.SelectedDate is DateTime date)
+                            {
+                                var payment = new InnManager.Billing.Payment
+                                {
+                                    Amount = amount,
+                                    Date = date,
+                                    PaymentMethod = paymentMethod,
+                                    IsProcessed = true
+                                };
 
-
-                    payment.ReferenceNumber = "PAY" + invoice.InvoiceNumber.Substring(3, 8);
-                    switch (paymentMethod)
-                    {
-                        case InnManager.Enums.PaymentMethod.CreditCard: payment.ReferenceNumber += "CC"; break;
-                        case InnManager.Enums.PaymentMethod.Cash: payment.ReferenceNumber += "CASH"; break;
-                        case InnManager.Enums.PaymentMethod.BankTransfer: payment.ReferenceNumber += "BANK"; break;
-                        case InnManager.Enums.PaymentMethod.DebitCard: payment.ReferenceNumber += "DC"; break;
-                        case InnManager.Enums.PaymentMethod.DigitalWallet: payment.ReferenceNumber += "DIGI"; break;
-                        default: break;
+                                payment.ReferenceNumber = "PAY" + invoice.InvoiceNumber.Substring(3, 8);
+                                switch (paymentMethod)
+                                {
+                                    case InnManager.Enums.PaymentMethod.CreditCard: payment.ReferenceNumber += "CC"; break;
+                                    case InnManager.Enums.PaymentMethod.Cash: payment.ReferenceNumber += "CASH"; break;
+                                    case InnManager.Enums.PaymentMethod.BankTransfer: payment.ReferenceNumber += "BANK"; break;
+                                    case InnManager.Enums.PaymentMethod.DebitCard: payment.ReferenceNumber += "DC"; break;
+                                    case InnManager.Enums.PaymentMethod.DigitalWallet: payment.ReferenceNumber += "DIGI"; break;
+                                    default: break;
+                                }
+                                invoice.BillingRecords.Add(payment);
+                                hotel.Payments.Add(payment);
+                            }
+                            else { OpenInvalidDataWindow("Invalid Date Selected"); return; }
+                        }
+                        else { OpenInvalidDataWindow("Invalid Amount."); return; }
                     }
-                    invoice.BillingRecords.Add(payment);
-                    hotel.Payments.Add(payment);
+                    else { OpenInvalidDataWindow("Invalid Payment Method Selected."); return; }
                 }
-
-
-                Close();
+                else { OpenInvalidDataWindow("Invalid Invoice Selection"); return; }
             }
+            else { OpenInvalidDataWindow("No Hotel Assigned."); }
+            Close();
         }
 
+        public void OpenInvalidDataWindow(string descriptionText)
+        {
+            var invalidDataWin = new DataInvalidWindow();
+            invalidDataWin.DescriptionBlock.Text = descriptionText;
+            invalidDataWin.ShowDialog();
+        }
     }
 }

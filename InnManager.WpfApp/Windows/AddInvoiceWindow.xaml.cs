@@ -50,27 +50,49 @@ namespace InnManager.WpfApp.Windows
 
         public void HandleCreateInvoiceClick(object? sender, RoutedEventArgs e)
         {
-
-
             if (DataContext is Hotel hotel)
             {
-                var guest = (InnManager.Guests.Guest)GuestInput.SelectedItem;
-                var res = (InnManager.Reservations.Reservation)ReservationInput.SelectedItem; 
-                var invoice = new InnManager.Billing.Invoice()
+                if (GuestInput.SelectedItem is Guests.Guest guest)
                 {
-                    InvoiceNumber = "INV-" + res.ReservationNumber.Substring(4),
-                    InvoiceDate = InvoiceDateInput.SelectedDate ?? DateTime.Now,
-                    GuestName = guest.FirstName+" "+guest.LastName,
-                    RoomNumber = res.RoomNumber,
-                    DueDate = DueDateInput.SelectedDate ?? DateTime.Now,
-                };
-                invoice.BillingRecords.Add(new Charge {Category = Enums.ChargeCategory.Room, Amount = res.TotalAmount, IsProcessed=true});
-                hotel.Invoices.Add(invoice);
-                Close();
+                    if (ReservationInput.SelectedItem is Reservations.Reservation res)
+                    {
+                        if (InvoiceDateInput.SelectedDate is DateTime invoiceDate)
+                        {
+                            if (DueDateInput.SelectedDate is DateTime dueDate)
+                            {
+                                var invoice = new InnManager.Billing.Invoice()
+                                {
+                                    InvoiceNumber = "INV-" + res.ReservationNumber.Substring(4),
+                                    InvoiceDate = invoiceDate,
+                                    GuestName = guest.FirstName + " " + guest.LastName,
+                                    RoomNumber = res.RoomNumber,
+                                    DueDate = dueDate,
+                                };
+                                invoice.BillingRecords.Add(new Charge { Category = Enums.ChargeCategory.Room, Amount = res.TotalAmount, IsProcessed = true });
+                                hotel.Invoices.Add(invoice);
+                            }
+                            else { OpenInvalidDataWindow("Invalid Due Date.");return; }
+                        }
+                        else { OpenInvalidDataWindow("Invalid Date Selected."); return; }
+                    }
+                    else { OpenInvalidDataWindow("Invalid Reservation Selection."); return; }
+                }
+                else { OpenInvalidDataWindow("Invalid Guest Selection.");return; }
             }
-
-
+            else
+            {
+                OpenInvalidDataWindow("No Hotel Assigned.");
+            }
+            Close();
         }
+        
+        public void OpenInvalidDataWindow(string descriptionText)
+        {
+            var invalidDataWin = new DataInvalidWindow();
+            invalidDataWin.DescriptionBlock.Text = descriptionText;
+            invalidDataWin.ShowDialog();
+        }
+
 
     }
 }

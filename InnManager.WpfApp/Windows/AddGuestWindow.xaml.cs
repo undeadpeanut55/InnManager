@@ -30,24 +30,73 @@ namespace InnManager.WpfApp.Windows
 
         public void HandleAddGuestClick(object? sender, RoutedEventArgs e)
         {
-            var guest = new InnManager.Guests.Guest()
+            if (DataContext is InnManager.Hotels.Hotel hotel)
             {
-                FirstName = FirstNameInput.Text, 
-                LastName = LastNameInput.Text,
-                PhoneNumber = PhoneInput.Text,
-                Address = AddressInput.Text,
-                Email = EmailInput.Text,
-                IDType = (IDType)IDTypeInput.SelectedItem,
-                IDNumber = IDNumberInput.Text
-            };
+                if (FirstNameInput.Text.IsWhiteSpace())
+                {
+                    OpenInvalidDataWindow("Invalid First Name.");
+                    return;
+                }
 
-            if(DataContext is InnManager.Hotels.Hotel hotel)
-            {
+                if (LastNameInput.Text.IsWhiteSpace())
+                {
+                    OpenInvalidDataWindow("Invalid Last Name.");
+                    return;
+                }
+
+                if (PhoneInput.Text.IsWhiteSpace())
+                {
+                    OpenInvalidDataWindow("Invalid Phone Number.");
+                    return;
+                }
+
+                if (AddressInput.Text.IsWhiteSpace())
+                {
+                    OpenInvalidDataWindow("Invalid Address.");
+                    return;
+                }
+
+                if (EmailInput.Text.IsWhiteSpace())
+                {
+                    OpenInvalidDataWindow("Invalid Email.");
+                    return;
+                }
+
+                if (IDNumberInput.Text.IsWhiteSpace())
+                {
+                    OpenInvalidDataWindow("Invalid ID Number.");
+                    return;
+                }
+
+                var guest = new InnManager.Guests.Guest()
+                {
+                    FirstName = FirstNameInput.Text,
+                    LastName = LastNameInput.Text,
+                    PhoneNumber = PhoneInput.Text,
+                    Address = AddressInput.Text,
+                    Email = EmailInput.Text,
+                    IDType = (IDType)IDTypeInput.SelectedItem,
+                    IDNumber = IDNumberInput.Text
+                };
+
+
                 hotel.Guests.Add(guest);
+            }
+            else
+            {
+                OpenInvalidDataWindow("No Hotel Assigned.");
             }
 
 
             Close();
         }
+
+        public void OpenInvalidDataWindow(string descriptionText)
+        {
+            var invalidDataWin = new DataInvalidWindow();
+            invalidDataWin.DescriptionBlock.Text = descriptionText;
+            invalidDataWin.ShowDialog();
+        }
+
     }
 }

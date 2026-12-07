@@ -1,6 +1,7 @@
 ﻿using InnManager.WpfApp.Windows;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -25,13 +26,66 @@ namespace InnManager.WpfApp.Controls
         }
 
 
+        
+
         public void HandleNewPaymentClick(object sender, RoutedEventArgs e)
         {
             var win = new AddPaymentWindow();
-            win.DataContext = DataContext;
+            win.DataContext = this;
             win.ShowDialog();
         }
 
+        public ObservableCollection<PaymentsWithInvoice> WithInvoices
+        {
+            get
+            {
+                if (!structSet)
+                {
+                    field = InitializeWithInvoices();
+                    if(field.Count != 0)
+                    {
+                        structSet = true;
+                    }
+                    
+                }
+                return field;
+            }
+            set;
+        } = [];
+
+
+        private bool structSet = false;
+
+        public struct PaymentsWithInvoice
+        {
+            public PaymentsWithInvoice(Billing.Payment payment, Billing.Invoice invoice)
+            {
+                Payment = payment;
+                Invoice = invoice;
+            }
+
+            public Billing.Payment Payment { get; set; }
+            public Billing.Invoice Invoice { get; set; }
+        }
+
+        public ObservableCollection<PaymentsWithInvoice> InitializeWithInvoices()
+        {
+            ObservableCollection<PaymentsWithInvoice> result = new ObservableCollection<PaymentsWithInvoice>();
+            if(DataContext is Hotels.Hotel hotel)
+            {
+                foreach(Billing.Invoice invoice in hotel.Invoices)
+                {
+                    foreach(Billing.BillingRecord record in invoice.BillingRecords)
+                    {
+                        if(record is Billing.Payment)
+                        {
+                            result.Add(new PaymentsWithInvoice((Billing.Payment)record, invoice));
+                        }
+                    }
+                }
+            }
+            return result;
+        }
 
     }
 }

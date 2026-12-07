@@ -65,15 +65,15 @@
             <TextBlock Text="Status" Grid.Column="5"/>
             <TextBlock Text="Reference No" Grid.Column="6"/>
 
-            <DataGrid IsReadOnly="True" ItemsSource="{Binding Payments}" AutoGenerateColumns="False" HeadersVisibility="None" Grid.Row="1" Grid.ColumnSpan="7">
+            <DataGrid x:Name="PaymentsGrid" ItemsSource="{Binding WithInvoices}" IsReadOnly="True" AutoGenerateColumns="False" HeadersVisibility="None" Grid.Row="1" Grid.ColumnSpan="7">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Width="*" Binding="{Binding ReferenceNumber}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding ReferenceNumber}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Date}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding PaymentMethod}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Amount}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Status}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding ReferenceNumber}"/>
+                    <DataGridTextColumn Width="*" Binding="{Binding Invoice.InvoiceNumber}"/>
+                    <DataGridTextColumn Width="*" Binding="{Binding Invoice.GuestName}"/>
+                    <DataGridTextColumn Width="*" Binding="{Binding Payment.Date}"/>
+                    <DataGridTextColumn Width="*" Binding="{Binding Payment.PaymentMethod}"/>
+                    <DataGridTextColumn Width="*" Binding="{Binding Payment.Amount}"/>
+                    <DataGridTextColumn Width="*" Binding="{Binding Payment.Status}"/>
+                    <DataGridTextColumn Width="*" Binding="{Binding Payment.ReferenceNumber}"/>
                 </DataGrid.Columns>
 
             </DataGrid>

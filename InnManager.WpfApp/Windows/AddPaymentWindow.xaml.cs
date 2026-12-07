@@ -30,7 +30,10 @@ namespace InnManager.WpfApp.Windows
 
         public void HandleAddPaymentClick(object sender, RoutedEventArgs e)
         {
-            if (DataContext is Hotel hotel)
+            if(DataContext is Controls.PaymentsControls payCtrl)
+            {
+
+            if (payCtrl.DataContext is Hotel hotel)
             {
                 if (InvoiceInput.SelectedItem is InnManager.Billing.Invoice invoice)
                 {
@@ -60,6 +63,7 @@ namespace InnManager.WpfApp.Windows
                                 }
                                 invoice.BillingRecords.Add(payment);
                                 hotel.Payments.Add(payment);
+                                    payCtrl.WithInvoices.Add(new Controls.PaymentsControls.PaymentsWithInvoice(payment, invoice));
                             }
                             else { OpenInvalidDataWindow("Invalid Date Selected"); return; }
                         }
@@ -71,6 +75,12 @@ namespace InnManager.WpfApp.Windows
             }
             else { OpenInvalidDataWindow("No Hotel Assigned."); }
             Close();
+            }
+            else
+            {
+                Close();
+            }
+
         }
 
         public void OpenInvalidDataWindow(string descriptionText)
@@ -95,7 +105,6 @@ namespace InnManager.WpfApp.Windows
                 }
                 else
                 {
-
                     AmountInput.Text = amount.ToString();
                 }
             }
@@ -117,7 +126,6 @@ namespace InnManager.WpfApp.Windows
                 }
                 else
                 {
-
                     AmountInput.Text = amount.ToString();
                 }
             }

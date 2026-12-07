@@ -33,7 +33,7 @@
 
             <StackPanel Grid.Column="0">
                 <TextBlock Text="Invoice"/>
-                <ComboBox x:Name="InvoiceInput" ItemsSource="{Binding Invoices}" SelectedIndex="0"/>
+                <ComboBox x:Name="InvoiceInput" ItemsSource="{Binding DataContext.Invoices}" SelectedIndex="0"/>
 
                 <TextBlock Text="Payment Date"/>
                 <DatePicker x:Name="PaymentDateInput"/>

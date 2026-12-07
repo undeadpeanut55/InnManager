@@ -39,6 +39,18 @@ namespace InnManager.Billing
             }
         } = PaymentMethod.Cash;
 
+        public string Status
+        {
+            get
+            {
+                if (IsProcessed)
+                {
+                    return "Processed";
+                }
+                return "Unprocessed";
+            }
+        }
+
         /// <summary>
         /// The amount but with its sign
         /// </summary>

@@ -51,6 +51,7 @@ namespace InnManager.WpfApp
             hotel.Rooms.CollectionChanged += hotel.HandleRoomsCollectionChange;
 
             DataContext = hotel;
+            PaymentsDisplay.PaymentsGrid.DataContext = PaymentsDisplay;
 
             // *******REMOVE BEFORE SUBMITTING************* //
             // Values added to help with testing

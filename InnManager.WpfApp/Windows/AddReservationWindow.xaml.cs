@@ -129,5 +129,14 @@ namespace InnManager.WpfApp.Windows
             invalidDataWin.DescriptionBlock.Text = descriptionText;
             invalidDataWin.ShowDialog();
         }
+
+        public void HandleIncrementClick(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(NumberOfGuestsInput.Text, out int guestNum)){
+
+            }
+        }
+
+
     }
 }

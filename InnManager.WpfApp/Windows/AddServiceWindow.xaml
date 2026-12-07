@@ -52,8 +52,8 @@
                         <RowDefinition/>
                     </Grid.RowDefinitions>
                     <TextBox x:Name="PriceInput" VerticalAlignment="Center" Grid.Column="0" Grid.RowSpan="2" Text="0.00"/>
-                    <Button Grid.Column="1" Grid.Row="0" Content="+"/>
-                    <Button Grid.Column="1" Grid.Row="1" Content="-"/>
+                    <Button Click="HandleIncrementClick" Grid.Column="1" Grid.Row="0" Content="+"/>
+                    <Button Click="HandleDecrementClick" Grid.Column="1" Grid.Row="1" Content="-"/>
                 </Grid>
                 
                 

@@ -79,5 +79,53 @@ namespace InnManager.WpfApp.Windows
             invalidDataWin.DescriptionBlock.Text = descriptionText;
             invalidDataWin.ShowDialog();
         }
+
+        public void HandleIncrementClick(object sender, RoutedEventArgs e)
+        {
+            if (decimal.TryParse(AmountInput.Text, out decimal amount) && amount > 0m)
+            {
+                if (amount < decimal.MaxValue)
+                {
+                    amount++;
+                }
+                string amountString = amount.ToString();
+                if (amountString.Contains('.'))
+                {
+                    AmountInput.Text = amountString.Substring(0, amountString.IndexOf('.') + 1) + amountString.Substring(amountString.IndexOf('.') + 1, 2);
+                }
+                else
+                {
+
+                    AmountInput.Text = amount.ToString();
+                }
+            }
+            else
+            {
+                AmountInput.Text = "1.00";
+            }
+        }
+
+        public void HandleDecrementClick(object sender, RoutedEventArgs e)
+        {
+            if (decimal.TryParse(AmountInput.Text, out decimal amount) && amount > 1m)
+            {
+                amount--;
+                string amountString = amount.ToString();
+                if (amountString.Contains('.'))
+                {
+                    AmountInput.Text = amountString.Substring(0, amountString.IndexOf('.') + 1) + amountString.Substring(amountString.IndexOf('.') + 1, 2);
+                }
+                else
+                {
+
+                    AmountInput.Text = amount.ToString();
+                }
+            }
+            else
+            {
+                AmountInput.Text = "1.00";
+            }
+        }
+
     }
 }

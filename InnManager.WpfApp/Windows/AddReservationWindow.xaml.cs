@@ -132,11 +132,32 @@ namespace InnManager.WpfApp.Windows
 
         public void HandleIncrementClick(object sender, RoutedEventArgs e)
         {
-            if (int.TryParse(NumberOfGuestsInput.Text, out int guestNum)){
-
+            if (int.TryParse(NumberOfGuestsInput.Text, out int guestNum) && guestNum>0)
+            {
+                if(guestNum < int.MaxValue)
+                {
+                    guestNum++;
+                }
+                NumberOfGuestsInput.Text = guestNum.ToString();
+            }
+            else
+            {
+                NumberOfGuestsInput.Text = "1";
             }
         }
 
+        public void HandleDecrementClick(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(NumberOfGuestsInput.Text, out int guestNum) && guestNum > 1)
+            {
+                    guestNum--;
+                NumberOfGuestsInput.Text = guestNum.ToString();
+            }
+            else
+            {
+                NumberOfGuestsInput.Text = "1";
+            }
+        }
 
     }
 }

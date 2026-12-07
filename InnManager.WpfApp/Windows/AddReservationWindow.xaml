@@ -54,7 +54,7 @@
                 </Grid.RowDefinitions>
                 <TextBox x:Name="NumberOfGuestsInput" VerticalAlignment="Center" Grid.Column="0" Grid.RowSpan="2" Text="0"/>
                 <Button Click="HandleIncrementClick" Grid.Column="1" Grid.Row="0" Content="+"/>
-                <Button Grid.Column="1" Grid.Row="1" Content="-"/>
+                <Button Click="HandleDecrementClick" Grid.Column="1" Grid.Row="1" Content="-"/>
             </Grid>
 
             <TextBlock Text="Status"  Grid.Column="0" Grid.Row="5"/>

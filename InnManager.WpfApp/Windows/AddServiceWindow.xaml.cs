@@ -71,5 +71,52 @@ namespace InnManager.WpfApp.Windows
             invalidDataWin.ShowDialog();
         }
 
+        public void HandleIncrementClick(object sender, RoutedEventArgs e)
+        {
+            if (decimal.TryParse(PriceInput.Text, out decimal price) && price > 0m)
+            {
+                if (price < decimal.MaxValue)
+                {
+                    price++;
+                }
+                string priceString = price.ToString();
+                if (priceString.Contains('.'))
+                {
+                    PriceInput.Text = priceString.Substring(0, priceString.IndexOf('.') + 1) + priceString.Substring(priceString.IndexOf('.') + 1, 2);
+                }
+                else
+                {
+
+                    PriceInput.Text = price.ToString();
+                }
+            }
+            else
+            {
+                PriceInput.Text = "1.00";
+            }
+        }
+
+        public void HandleDecrementClick(object sender, RoutedEventArgs e)
+        {
+            if (decimal.TryParse(PriceInput.Text, out decimal price) && price > 1m)
+            {
+                price--;
+                string priceString = price.ToString();
+                if (priceString.Contains('.'))
+                {
+                    PriceInput.Text = priceString.Substring(0, priceString.IndexOf('.') + 1) + priceString.Substring(priceString.IndexOf('.') + 1, 2);
+                }
+                else
+                {
+
+                    PriceInput.Text = price.ToString();
+                }
+            }
+            else
+            {
+                PriceInput.Text = "1.00";
+            }
+        }
+
     }
 }

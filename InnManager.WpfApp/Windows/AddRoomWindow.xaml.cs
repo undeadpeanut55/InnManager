@@ -2,6 +2,7 @@
 using InnManager.WpfApp.Windows;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -54,11 +55,19 @@ namespace InnManager.WpfApp
                 }
 
                 int floorNum;
-                
-                if(!FloorNumValidation(FloorInput.Text, out floorNum))
+
+                if (!FloorNumValidation(FloorInput.Text, out floorNum))
                 {
                     var invalidDataWin = new DataInvalidWindow();
                     invalidDataWin.DescriptionBlock.Text = "Floor Number Invalid";
+                    invalidDataWin.ShowDialog();
+                    return;
+                }
+
+                if (RoomNumberInput.Text.IsWhiteSpace())
+                {
+                    var invalidDataWin = new DataInvalidWindow();
+                    invalidDataWin.DescriptionBlock.Text = "Room Number is Invalid";
                     invalidDataWin.ShowDialog();
                     return;
                 }
@@ -90,7 +99,7 @@ namespace InnManager.WpfApp
 
         private bool CapacityValidation(string input, out int result)
         {
-            if(int.TryParse(input, out result)
+            if (int.TryParse(input, out result)
                 && result > 0)
                 return true;
             else
@@ -99,7 +108,7 @@ namespace InnManager.WpfApp
 
         private bool RateValidation(string input, out decimal result)
         {
-            if(decimal.TryParse(input, out result)
+            if (decimal.TryParse(input, out result)
                 && result > 0)
                 return true;
             else
@@ -109,10 +118,66 @@ namespace InnManager.WpfApp
         private bool FloorNumValidation(string inputText, out int result)
         {
             if (int.TryParse(inputText, out result)
-                && result >0)
+                && result > 0)
                 return true;
             else
                 return false;
         }
+
+
+        public void HandleIncrementCapacityInputClick(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(CapacityInput.Text, out int capacity) && capacity > 0)
+            {
+                if (capacity < int.MaxValue)
+                    capacity++;
+                CapacityInput.Text = capacity.ToString();
+            }
+            else
+            {
+                CapacityInput.Text = "1";
+            }
+        }
+
+        public void HandleIncrementFloorInputClick(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(FloorInput.Text, out int floorNum) && floorNum > 0)
+            {
+                if (floorNum < int.MaxValue)
+                    floorNum++;
+                FloorInput.Text = floorNum.ToString();
+            }
+            else
+            {
+                FloorInput.Text = "1";
+            }
+        }
+
+        public void HandleDecrementFloorInputClick(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(FloorInput.Text, out int floorNum) && floorNum > 1)
+            {
+                floorNum--;
+                FloorInput.Text = floorNum.ToString();
+            }
+            else
+            {
+                FloorInput.Text = "1";
+            }
+        }
+
+        public void HandleDecrementCapacityInputClick(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(CapacityInput.Text, out int capacity) && capacity > 1)
+            {
+                capacity--;
+                CapacityInput.Text = capacity.ToString();
+            }
+            else
+            {
+                CapacityInput.Text = "1";
+            }
+        }
+
     }
 }

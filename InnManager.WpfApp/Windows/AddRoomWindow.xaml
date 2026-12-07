@@ -51,9 +51,9 @@
                         <RowDefinition/>
                         <RowDefinition/>
                     </Grid.RowDefinitions>
-                    <TextBox x:Name="FloorInput" VerticalAlignment="Center" Grid.Column="0" Grid.RowSpan="2" Text="0"/>
-                    <Button Grid.Column="1" Grid.Row="0" Content="+"/>
-                    <Button Grid.Column="1" Grid.Row="1" Content="-"/>
+                    <TextBox x:Name="FloorInput" VerticalAlignment="Center" Grid.Column="0" Grid.RowSpan="2" Text="1"/>
+                    <Button Click="HandleIncrementFloorInputClick" Grid.Column="1" Grid.Row="0" Content="+"/>
+                    <Button Click="HandleDecrementFloorInputClick" Grid.Column="1" Grid.Row="1" Content="-"/>
                 </Grid>
 
                 <TextBlock Text="Capacity"/>
@@ -66,9 +66,9 @@
                         <RowDefinition/>
                         <RowDefinition/>
                     </Grid.RowDefinitions>
-                    <TextBox x:Name="CapacityInput" VerticalAlignment="Center" Grid.Column="0" Grid.RowSpan="2" Text="0"/>
-                    <Button Grid.Column="1" Grid.Row="0" Content="+"/>
-                    <Button Grid.Column="1" Grid.Row="1" Content="-"/>
+                    <TextBox x:Name="CapacityInput" VerticalAlignment="Center" Grid.Column="0" Grid.RowSpan="2" Text="1"/>
+                    <Button Click="HandleIncrementCapacityInputClick" Grid.Column="1" Grid.Row="0" Content="+"/>
+                    <Button Click="HandleDecrementCapacityInputClick" Grid.Column="1" Grid.Row="1" Content="-"/>
                 </Grid>
             </StackPanel>
 

@@ -54,17 +54,17 @@ namespace InnManager.WpfApp.Windows
 
                             hotel.HousekeepingTasks.Add(task);
                         }
-                        else { OpenInvalidDataWindow("Invalid Date Selected.");return; }
+                        else { OpenInvalidDataWindow("Invalid Date Selected."); return; }
                     }
                     else { OpenInvalidDataWindow("Invalid Employee Selected."); return; }
                 }
-                else { OpenInvalidDataWindow("Invalid Room Selected.");return; }
+                else { OpenInvalidDataWindow("Invalid Room Selected."); return; }
 
 
 
             }
             else { OpenInvalidDataWindow("No Hotel Assigned."); }
-                Close();
+            Close();
         }
         public void OpenInvalidDataWindow(string descriptionText)
         {

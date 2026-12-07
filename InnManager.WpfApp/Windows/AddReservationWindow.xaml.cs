@@ -110,8 +110,8 @@ namespace InnManager.WpfApp.Windows
             else
             {
                 OpenInvalidDataWindow("No Hotel Assigned");
-                Close();
             }
+            Close();
         }
 
         public bool GuestNumValidation(string input, out int result)

@@ -5,8 +5,68 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
+             d:DesignHeight="640" d:DesignWidth="880">
+    
+    <DockPanel Background="Azure">
+        <StackPanel DockPanel.Dock="Top">
+
+            <Button Content="&lt;- Back to Rooms"/>
+            <TextBlock Text="Edit Room"/>
+
+        </StackPanel>
+
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+            <Button Content="Save"/>
+            <Button Content="Back to Rooms"/>
+        </WrapPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
             
-    </Grid>
+            <TextBlock Text="Room Number" Grid.Column="0" Grid.Row="0"/>
+            <TextBox Grid.Column="0" Grid.Row="1"/>
+
+            <TextBlock Text="Room Type" Grid.Column="0" Grid.Row="2"/>
+            <ComboBox Grid.Column="0" Grid.Row="3"/>
+
+            <TextBlock Text="Floor" Grid.Column="0" Grid.Row="4"/>
+            <TextBox Grid.Column="0" Grid.Row="5"/>
+
+            <TextBlock Text="Capacity (Number of Guests)" Grid.Column="0" Grid.Row="6"/>
+            <TextBox Grid.Column="0" Grid.Row="7"/>
+
+
+            <TextBlock Text="Rate per Night ($)" Grid.Column="1" Grid.Row="0"/>
+            <TextBox Grid.Column="1" Grid.Row="1"/>
+
+            <TextBlock Text="Status" Grid.Column="1" Grid.Row="2"/>
+            <ComboBox Grid.Column="1" Grid.Row="3"/>
+
+            <CheckBox Grid.Column="1" Grid.Row="4" Content="Is Clean"/>
+            <CheckBox Grid.Column="1" Grid.Row="5" Content="Has Balcony"/>
+
+            <TextBlock Text="Notes (Optional)" Grid.Column="1" Grid.Row="6"/>
+            <TextBox Grid.Column="1" Grid.Row="7" Grid.RowSpan="2"/>
+
+
+            
+            
+        </Grid>
+        
+    </DockPanel>
 </UserControl>

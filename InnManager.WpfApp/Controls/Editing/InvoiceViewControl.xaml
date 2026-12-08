@@ -6,7 +6,60 @@
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
-    <Grid>
-            
-    </Grid>
+    <DockPanel Background="Azure">
+        <StackPanel DockPanel.Dock="Top">
+
+            <Button Content="&lt;- Back to Invoices"/>
+            <TextBlock Text="Invoice Details"/>
+
+        </StackPanel>
+
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+            <Button Content="Back to Invoices"/>
+        </WrapPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+
+                <TextBlock Text="Invoice #"/>
+                <TextBox/>
+
+                <TextBlock Text="Guest Name"/>
+                <TextBox/>
+
+                <TextBlock Text="Room Number"/>
+                <TextBox/>
+
+                <TextBlock Text="Invoice Date"/>
+                <TextBox/>
+
+                <TextBlock Text="Due Date"/>
+                <TextBox/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+
+                <TextBlock Text="Total Amount ($)"/>
+                <TextBox/>
+
+                <TextBlock Text="Paid Amount ($)"/>
+                <TextBox/>
+
+                <TextBlock Text="Status"/>
+                <TextBox/>
+
+            </StackPanel>
+
+
+
+
+        </Grid>
+
+    </DockPanel>
 </UserControl>

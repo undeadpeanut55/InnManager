@@ -6,7 +6,51 @@
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
-    <Grid>
-            
-    </Grid>
+    <DockPanel Background="Azure">
+        <StackPanel DockPanel.Dock="Top">
+
+            <Button Content="&lt;- Back to Housekeeping"/>
+            <TextBlock Text="Edit Housekeeping Task"/>
+
+        </StackPanel>
+
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+            <Button Content="Save"/>
+            <Button Content="Back to Housekeeping"/>
+        </WrapPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+
+                <TextBlock Text="Room NUmber"/>
+                <ComboBox/>
+
+                <TextBlock Text="Description"/>
+                <TextBox/>
+
+                <TextBlock Text="Assigned Staff"/>
+                <ComboBox/>
+
+                <TextBlock Text="Scheduled Date"/>
+                <DatePicker/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+
+                <TextBlock Text="Status"/>
+                <ComboBox/>
+
+            </StackPanel>
+
+
+
+
+        </Grid>
+
+    </DockPanel>
 </UserControl>

@@ -6,7 +6,52 @@
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
-    <Grid>
-            
-    </Grid>
+    <DockPanel Background="Azure">
+        <StackPanel DockPanel.Dock="Top">
+
+            <Button Content="&lt;- Back to Services"/>
+            <TextBlock Text="Edit Service"/>
+
+        </StackPanel>
+
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+            <Button Content="Save"/>
+            <Button Content="Back to Services"/>
+        </WrapPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+
+                <TextBlock Text="Service Name"/>
+                <TextBox/>
+
+                <TextBlock Text="Description"/>
+                <TextBox/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+
+                <TextBlock Text="Price ($)"/>
+                <TextBox/>
+
+                <TextBlock Text="Available"/>
+                <ComboBox/>
+
+                <TextBlock Text="Category"/>
+                <ComboBox/>
+
+            </StackPanel>
+
+
+
+
+        </Grid>
+
+    </DockPanel>
 </UserControl>

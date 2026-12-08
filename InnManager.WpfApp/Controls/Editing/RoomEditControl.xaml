@@ -26,46 +26,33 @@
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
 
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            
-            <TextBlock Text="Room Number" Grid.Column="0" Grid.Row="0"/>
-            <TextBox Grid.Column="0" Grid.Row="1"/>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Room Number"/>
+                <TextBox/>
 
-            <TextBlock Text="Room Type" Grid.Column="0" Grid.Row="2"/>
-            <ComboBox Grid.Column="0" Grid.Row="3"/>
+                <TextBlock Text="Room Type"/>
+                <ComboBox/>
 
-            <TextBlock Text="Floor" Grid.Column="0" Grid.Row="4"/>
-            <TextBox Grid.Column="0" Grid.Row="5"/>
+                <TextBlock Text="Floor"/>
+                <TextBox/>
 
-            <TextBlock Text="Capacity (Number of Guests)" Grid.Column="0" Grid.Row="6"/>
-            <TextBox Grid.Column="0" Grid.Row="7"/>
+                <TextBlock Text="Capacity (Number of Guests)"/>
+                <TextBox/>
+            </StackPanel>
 
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Rate per Night ($)"/>
+                <TextBox/>
 
-            <TextBlock Text="Rate per Night ($)" Grid.Column="1" Grid.Row="0"/>
-            <TextBox Grid.Column="1" Grid.Row="1"/>
+                <TextBlock Text="Status"/>
+                <ComboBox/>
 
-            <TextBlock Text="Status" Grid.Column="1" Grid.Row="2"/>
-            <ComboBox Grid.Column="1" Grid.Row="3"/>
+                <CheckBox Content="Is Clean"/>
+                <CheckBox Content="Has Balcony"/>
 
-            <CheckBox Grid.Column="1" Grid.Row="4" Content="Is Clean"/>
-            <CheckBox Grid.Column="1" Grid.Row="5" Content="Has Balcony"/>
-
-            <TextBlock Text="Notes (Optional)" Grid.Column="1" Grid.Row="6"/>
-            <TextBox Grid.Column="1" Grid.Row="7" Grid.RowSpan="2"/>
-
-
-            
-            
+                <TextBlock Text="Notes (Optional)"/>
+                <TextBox/>
+            </StackPanel>
         </Grid>
         
     </DockPanel>

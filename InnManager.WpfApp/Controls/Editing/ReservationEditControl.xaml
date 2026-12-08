@@ -6,7 +6,57 @@
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
-    <Grid>
-            
-    </Grid>
+    <DockPanel Background="Azure">
+        <StackPanel DockPanel.Dock="Top">
+
+            <Button Content="&lt;- Back to Reservations"/>
+            <TextBlock Text="Edit Reservation"/>
+
+        </StackPanel>
+
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+            <Button Content="Save"/>
+            <Button Content="Back to Reservations"/>
+        </WrapPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Reservations #"/>
+                <TextBox/>
+
+                <TextBlock Text="Guest Name"/>
+                <ComboBox/>
+
+                <TextBlock Text="Room"/>
+                <ComboBox/>
+
+                <TextBlock Text="Check-In Date"/>
+                <DatePicker/>
+
+                <TextBlock Text="Check-Out Date"/>
+                <DatePicker/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Number of Guests"/>
+                <TextBox/>
+
+                <TextBlock Text="Status"/>
+                <ComboBox/>
+
+                <TextBlock Text="Total Amount ($)"/>
+                <TextBox/>
+            </StackPanel>
+
+
+
+
+        </Grid>
+
+    </DockPanel>
 </UserControl>

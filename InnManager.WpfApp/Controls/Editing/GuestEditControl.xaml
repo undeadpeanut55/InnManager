@@ -6,7 +6,63 @@
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
-    <Grid>
-            
-    </Grid>
+    <DockPanel Background="Azure">
+        <StackPanel DockPanel.Dock="Top">
+
+            <Button Content="&lt;- Back to Guests"/>
+            <TextBlock Text="Edit Guest"/>
+
+        </StackPanel>
+
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+            <Button Content="Save"/>
+            <Button Content="Back to Guests"/>
+        </WrapPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                
+                <TextBlock Text="Guest ID"/>
+                <TextBox/>
+
+                <TextBlock Text="First Name"/>
+                <TextBox/>
+
+                <TextBlock Text="Last Name"/>
+                <TextBox/>
+
+                <TextBlock Text="Phone"/>
+                <TextBox/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                
+                <TextBlock Text="Email"/>
+                <TextBox/>
+
+                <TextBlock Text="Address"/>
+                <TextBox/>
+
+                <TextBlock Text="ID Type"/>
+                <ComboBox/>
+
+                <TextBlock Text="ID Number"/>
+                <TextBox/>
+
+
+                <CheckBox Content="Currently Checkde In"/>
+
+            </StackPanel>
+
+
+
+
+        </Grid>
+
+    </DockPanel>
 </UserControl>

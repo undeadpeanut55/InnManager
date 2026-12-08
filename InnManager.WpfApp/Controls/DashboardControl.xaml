@@ -20,19 +20,38 @@
 
         <Grid.Resources>
             <Style TargetType="TextBlock">
-                <Setter Property="FontSize" Value="25"/>
+                <Setter Property="FontSize" Value="20"/>
             </Style>
         </Grid.Resources>
-        
-        <TextBlock Grid.ColumnSpan="3">Dashboard</TextBlock>
-        
-        <TextBlock Grid.Row="1" Background="Bisque">Total Rooms</TextBlock>
-        
-        <TextBlock Grid.Row="1" Grid.Column="1" Background="LightGreen">Available Rooms</TextBlock>
-        
-        <TextBlock Grid.Row="1" Grid.Column="2" Background="LightSalmon">Occupied Rooms</TextBlock>
-        
-        
+
+        <TextBlock Grid.ColumnSpan="3" FontSize="35" FontWeight="Bold" >Dashboard</TextBlock>
+        <Grid Grid.Row="1" Grid.Column="1" Background="LightGreen">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Available Rooms" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="1" Text="{Binding AvailableRoomCount}" HorizontalAlignment="Center"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Grid.Column="0" Background="Bisque">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Total Rooms" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="1" Text="{Binding Rooms.Count}" HorizontalAlignment="Center"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Grid.Column="2" Background="LightSalmon">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Occupied Rooms" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="1" Text="{Binding OccupiedRoomCount}" HorizontalAlignment="Center"/>
+        </Grid>
+
         <Grid Grid.Row="2" Grid.ColumnSpan="2" Background="Ivory">
 
             <Grid.ColumnDefinitions>
@@ -67,7 +86,6 @@
                 </DataGrid.Columns>
             </DataGrid>
             
-            
         </Grid>
 
         <Grid Grid.Column="2" Grid.Row="3">
@@ -91,8 +109,16 @@
                         <Binding Path="OccupiedRoomCount" StringFormat="Occupied - {0}"/>
                     </TextBlock.Text>
                 </TextBlock>
-                <TextBlock Text="Out of Service"/>
-                <TextBlock Text="Maintenance"/>
+                <TextBlock>
+                    <TextBlock.Text>
+                        <Binding Path="ReservedRoomCount" StringFormat="Reserved - {0}"/>
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock>
+                    <TextBlock.Text>
+                        <Binding Path="MaintenanceRoomCount" StringFormat="Maintenance - {0}"/>
+                    </TextBlock.Text>
+                </TextBlock>
             </StackPanel>
         </Grid>
 

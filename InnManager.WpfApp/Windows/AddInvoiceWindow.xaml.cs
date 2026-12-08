@@ -68,7 +68,7 @@ namespace InnManager.WpfApp.Windows
                                     RoomNumber = res.RoomNumber,
                                     DueDate = dueDate,
                                 };
-                                invoice.BillingRecords.Add(new Charge { Category = Enums.ChargeCategory.Room, Amount = res.TotalAmount, IsProcessed = true });
+                                invoice.AddRecord(new Charge { Category = Enums.ChargeCategory.Room, Amount = res.TotalAmount, IsProcessed = true });
                                 hotel.Invoices.Add(invoice);
                             }
                             else { OpenInvalidDataWindow("Invalid Due Date.");return; }

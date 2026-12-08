@@ -120,7 +120,7 @@ namespace InnManager.Reservations
         {
             get
             {
-                if(!IsCheckedOut && (DateTime.Now.Date > CheckOutDate.Date))
+                if(IsCheckedOut && (DateTime.Now.Date > CheckOutDate.Date))
                 {
                     return true;
                 }

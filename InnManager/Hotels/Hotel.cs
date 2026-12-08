@@ -79,6 +79,8 @@ namespace InnManager.Hotels
         {
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AvailableRoomCount)));
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(OccupiedRoomCount)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(MaintenanceRoomCount)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ReservedRoomCount)));
         }
 
         public void HandleRoomPropertyChange(object? sender, PropertyChangedEventArgs e)
@@ -87,6 +89,8 @@ namespace InnManager.Hotels
             {
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AvailableRoomCount)));
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(OccupiedRoomCount)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(MaintenanceRoomCount)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ReservedRoomCount)));
             }
         }
 
@@ -120,6 +124,40 @@ namespace InnManager.Hotels
                 foreach(Room room in Rooms)
                 {
                     if(room.Status == RoomStatus.Occupied)
+                    {
+                        roomCount++;
+                    }
+                }
+                return roomCount;
+            }
+        }
+
+
+        public int ReservedRoomCount
+        {
+            get
+            {
+                int roomCount = 0;
+                foreach (Room room in Rooms)
+                {
+                    if (room.Status == RoomStatus.Reserved)
+                    {
+                        roomCount++;
+                    }
+                }
+                return roomCount;
+            }
+        }
+
+
+        public int MaintenanceRoomCount
+        {
+            get
+            {
+                int roomCount = 0;
+                foreach (Room room in Rooms)
+                {
+                    if (room.Status == RoomStatus.Maintenance)
                     {
                         roomCount++;
                     }

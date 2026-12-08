@@ -61,7 +61,7 @@ namespace InnManager.WpfApp.Windows
                                     case InnManager.Enums.PaymentMethod.DigitalWallet: payment.ReferenceNumber += "DIGI"; break;
                                     default: break;
                                 }
-                                invoice.BillingRecords.Add(payment);
+                                invoice.AddRecord(payment);
                                 hotel.Payments.Add(payment);
                                     payCtrl.WithInvoices.Add(new Controls.PaymentsControls.PaymentsWithInvoice(payment, invoice));
                             }
@@ -132,6 +132,22 @@ namespace InnManager.WpfApp.Windows
             else
             {
                 AmountInput.Text = "1.00";
+            }
+        }
+
+        public void HandleInvoiceSelectionChanged(object sender, RoutedEventArgs e)
+        {
+            if(sender is ComboBox combo)
+            {
+                if(combo.Name == "InvoiceInput")
+                {
+                    if(combo.SelectedItem is Billing.Invoice invoice)
+                    {
+                        GuestInput.Text = invoice.GuestName;
+
+                    }
+                }
+
             }
         }
 

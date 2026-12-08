@@ -24,7 +24,7 @@
             <StackPanel Grid.Column="0">
 
                 <TextBlock Text="Guest"/>
-                <ComboBox x:Name="GuestInput"/>
+                <ComboBox x:Name="GuestInput" SelectedIndex="0"/>
 
                 <TextBlock Text="Invoice Date"/>
                 <DatePicker x:Name="InvoiceDateInput"/>

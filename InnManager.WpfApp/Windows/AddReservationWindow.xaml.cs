@@ -69,9 +69,13 @@ namespace InnManager.WpfApp.Windows
                                         Rate = room.NightlyRate
                                     };
 
-                                    if (!string.Equals(StatusInput.SelectedValue.ToString(), "Pending", StringComparison.OrdinalIgnoreCase))
+                                    switch (StatusInput.SelectedValue.ToString())
                                     {
-                                        res.IsConfirmed = true;
+                                        case "System.Windows.Controls.ComboBoxItem: Pending": break;
+                                        case "System.Windows.Controls.ComboBoxItem: Confirmed": res.IsConfirmed = true; break;
+                                        case "System.Windows.Controls.ComboBoxItem: Checked Out": res.IsConfirmed = true; res.IsCheckedOut = true; break;
+                                        case "System.Windows.Controls.ComboBoxItem: Overdue": res.IsConfirmed = true; res.IsCheckedOut = true; break;
+                                        default: break;
                                     }
 
                                     hotel.Reservations.Add(res);

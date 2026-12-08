@@ -81,7 +81,27 @@ namespace InnManager.Billing
         /// A list of billing records on the invoice
         /// </summary>
         public List<BillingRecord> BillingRecords { get; } = new List<BillingRecord>();
-        
+
+        public void AddRecord(BillingRecord record)
+        {
+            BillingRecords.Add(record);
+            if (record is Billing.Payment)
+            {
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(BalanceDue)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(TotalPayments)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Status)));
+            }
+            else if (record is Billing.Charge)
+            {
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(BalanceDue)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(TotalCharges)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Status)));
+            }
+
+        }
+
+
+
         /// <summary>
         /// Total charges on the invoice
         /// </summary>
@@ -90,9 +110,9 @@ namespace InnManager.Billing
             get
             {
                 decimal total = 0;
-                foreach(BillingRecord record in BillingRecords)
+                foreach (BillingRecord record in BillingRecords)
                 {
-                    if(record is Charge && record.IsProcessed)
+                    if (record is Charge && record.IsProcessed)
                     {
                         total += record.Amount;
                     }
@@ -109,9 +129,9 @@ namespace InnManager.Billing
             get
             {
                 decimal total = 0;
-                foreach(BillingRecord record in BillingRecords)
+                foreach (BillingRecord record in BillingRecords)
                 {
-                    if(record is Payment && record.IsProcessed)
+                    if (record is Payment && record.IsProcessed)
                     {
                         total += record.Amount;
                     }

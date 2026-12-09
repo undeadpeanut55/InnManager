@@ -4,9 +4,25 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:enum="clr-namespace:InnManager.Enums;assembly=InnManager"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
-    
+
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="roomTypes" MethodName="GetValues" ObjectType="{x:Type system:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="enum:RoomType"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="statuses" MethodName="GetValues" ObjectType="{x:Type system:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="enum:RoomStatus"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+
+
     <DockPanel Background="Azure">
         <StackPanel DockPanel.Dock="Top">
 
@@ -31,13 +47,13 @@
                 <TextBox Text="{Binding RoomNumber}"/>
 
                 <TextBlock Text="Room Type"/>
-                <ComboBox/>
+                <ComboBox ItemsSource="{Binding Source={StaticResource roomTypes}}" SelectedValue="{Binding RoomType}"/>
 
                 <TextBlock Text="Floor"/>
                 <TextBox Text="{Binding Floor}"/>
 
                 <TextBlock Text="Capacity (Number of Guests)"/>
-                <TextBox Text="{Binding Capacity}"/>
+                <TextBox x:Name="CapacityInput" Text="{Binding Capacity}"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
@@ -45,7 +61,7 @@
                 <TextBox Text="{Binding NightlyRate}"/>
 
                 <TextBlock Text="Status"/>
-                <ComboBox/>
+                <ComboBox ItemsSource="{Binding Source={StaticResource statuses}}" SelectedValue="{Binding Status}"/>
 
                 <CheckBox IsChecked="{Binding IsClean}" Content="Is Clean"/>
                 <CheckBox IsChecked="{Binding HasBalcony}" Content="Has Balcony"/>

@@ -18,10 +18,13 @@ namespace InnManager.WpfApp.Controls
     /// </summary>
     public partial class RoomsControl : UserControl
     {
+        public event EventHandler<Rooms.Room>? OpenEditRequest;
+ 
         public RoomsControl()
         {
             InitializeComponent();
             RoomEditControlPanel.BackRequested += HandleRoomEditBackRequested;
+            this.OpenEditRequest += RoomEditControlPanel.HandleOpenEditRequest;
         }
 
         public void HandleAddRoomClick(object sender,  RoutedEventArgs e)
@@ -38,6 +41,8 @@ namespace InnManager.WpfApp.Controls
                 RoomEditControlPanel.DataContext = room;
                 RoomEditControlPanel.Visibility = Visibility.Visible;
                 RoomsControlPanel.Visibility = Visibility.Hidden;
+                OpenEditRequest?.Invoke(this, room);
+                
             }
         }
 

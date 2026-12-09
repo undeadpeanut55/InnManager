@@ -21,6 +21,8 @@ namespace InnManager.WpfApp.Controls.Editing
 
         public event EventHandler? BackRequested;
 
+        private Rooms.Room _roomData = new();
+
         public RoomEditControl()
         {
             InitializeComponent();
@@ -28,8 +30,18 @@ namespace InnManager.WpfApp.Controls.Editing
 
         public void HandleBackToRoomsClick(object sender, RoutedEventArgs e)
         {
+
+            //Name all the inputs then reset them back to the values in the saved _roomData
+
             BackRequested?.Invoke(this, EventArgs.Empty);
         }
+
+
+        public void HandleOpenEditRequest(object? sender, Rooms.Room r)
+        {
+            _roomData = r;
+        }
+
 
 
     }

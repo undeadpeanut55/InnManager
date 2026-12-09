@@ -18,9 +18,20 @@ namespace InnManager.WpfApp.Controls.Editing
     /// </summary>
     public partial class ReservationEditControl : UserControl
     {
+        public event EventHandler? SaveRequested;
+        public event EventHandler? BackRequested;
+
+
         public ReservationEditControl()
         {
             InitializeComponent();
         }
+
+
+
+
+
+
+
     }
 }

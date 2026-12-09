@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
+             xmlns:local1="clr-namespace:InnManager.WpfApp.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
     <DockPanel Background="Azure">
@@ -27,30 +28,30 @@
 
             <StackPanel Grid.Column="0">
                 <TextBlock Text="Reservations #"/>
-                <TextBox/>
+                <TextBox x:Name="ReservastionNumberInput"/>
 
                 <TextBlock Text="Guest Name"/>
-                <ComboBox/>
+                <ComboBox x:Name="GuestInput" ItemsSource="{Binding DataContext.Rooms, RelativeSource={RelativeSource AncestorType={x:Type local1:ReservationsControl}}}"/>
 
                 <TextBlock Text="Room"/>
-                <ComboBox/>
+                <ComboBox x:Name="RoomInput"/>
 
                 <TextBlock Text="Check-In Date"/>
-                <DatePicker/>
+                <DatePicker x:Name="CheckInInput"/>
 
                 <TextBlock Text="Check-Out Date"/>
-                <DatePicker/>
+                <DatePicker x:Name="CheckOutInput"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
                 <TextBlock Text="Number of Guests"/>
-                <TextBox/>
+                <TextBox x:Name="GuestNumInput"/>
 
                 <TextBlock Text="Status"/>
-                <ComboBox/>
+                <ComboBox x:Name="StatusInput"/>
 
                 <TextBlock Text="Total Amount ($)"/>
-                <TextBox/>
+                <TextBox x:Name="AmountInput"/>
             </StackPanel>
 
 

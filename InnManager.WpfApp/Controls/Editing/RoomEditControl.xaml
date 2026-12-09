@@ -32,7 +32,7 @@
         </StackPanel>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Content="Save"/>
+            <Button Click="HandleSaveClick" Content="Save"/>
             <Button Click="HandleBackToRoomsClick" Content="Back to Rooms"/>
         </WrapPanel>
 

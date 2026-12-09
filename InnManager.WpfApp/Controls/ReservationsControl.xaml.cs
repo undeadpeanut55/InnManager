@@ -30,5 +30,16 @@ namespace InnManager.WpfApp.Controls
             AddRes.DataContext = DataContext;
             AddRes.ShowDialog();
         }
+
+        public void HandleEditClick(object? sender, RoutedEventArgs e)
+        {
+            if(ReservationsDataGrid.SelectedItem is Reservations.Reservation reservation)
+            {
+                EditControl.DataContext = reservation;
+                EditControl.Visibility = Visibility.Visible;
+                ReservationsPanel.Visibility = Visibility.Hidden;
+            }
+        }
+
     }
 }

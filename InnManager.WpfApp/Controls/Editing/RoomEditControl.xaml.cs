@@ -21,6 +21,7 @@ namespace InnManager.WpfApp.Controls.Editing
     {
 
         public event EventHandler? BackRequested;
+        public event EventHandler? SaveRequested;
 
         private string _roomNum = "";
         private int _floor = 0;
@@ -44,6 +45,26 @@ namespace InnManager.WpfApp.Controls.Editing
             BackRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        public void HandleSaveClick(object sender, RoutedEventArgs e)
+        {
+            if (RoomNumberInput.Text.IsWhiteSpace())
+            {
+                OpenInvalidDataWindow("Room Number is Invalid");
+            }else if(!int.TryParse(FloorInput.Text, out int floor) && floor>0)
+            {
+                OpenInvalidDataWindow("FLoor Number is Invalid");
+            }else if (!int.TryParse(CapacityInput.Text, out int capacity) && capacity>0)
+            {
+                OpenInvalidDataWindow("Capacity is Invalid");
+            }else if (!decimal.TryParse(RateInput.Text, out decimal rate) && rate > 0m)
+            {
+                OpenInvalidDataWindow("Nightly Rate is Invalid");
+            }
+            else
+            {
+                SaveRequested?.Invoke(this, EventArgs.Empty);
+            }
+        }
 
         public void HandleOpenEditRequest(object? sender, Rooms.Room r)
         {
@@ -56,8 +77,6 @@ namespace InnManager.WpfApp.Controls.Editing
             _cap = r.Capacity;
             _rate = r.NightlyRate;
         }
-
-
 
         public void ReassignAllValues()
         {
@@ -72,6 +91,13 @@ namespace InnManager.WpfApp.Controls.Editing
                 room.Status= _status;
                 room.NightlyRate= _rate;
             }
+        }
+
+        public void OpenInvalidDataWindow(string text)
+        {
+            Windows.DataInvalidWindow diw = new Windows.DataInvalidWindow();
+            diw.DescriptionBlock.Text = text;
+            diw.ShowDialog();
         }
 
     }

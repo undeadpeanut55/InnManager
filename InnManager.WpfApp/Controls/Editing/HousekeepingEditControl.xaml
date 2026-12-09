@@ -27,7 +27,7 @@
 
             <StackPanel Grid.Column="0">
 
-                <TextBlock Text="Room NUmber"/>
+                <TextBlock Text="Room Number"/>
                 <ComboBox/>
 
                 <TextBlock Text="Description"/>

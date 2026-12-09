@@ -25,6 +25,7 @@ namespace InnManager.WpfApp.Controls
             InitializeComponent();
             RoomEditControlPanel.BackRequested += HandleRoomEditBackRequested;
             this.OpenEditRequest += RoomEditControlPanel.HandleOpenEditRequest;
+            RoomEditControlPanel.SaveRequested += HandleRoomEditBackRequested;
         }
 
         public void HandleAddRoomClick(object sender,  RoutedEventArgs e)

@@ -21,6 +21,7 @@ namespace InnManager.WpfApp.Controls
         public RoomsControl()
         {
             InitializeComponent();
+            RoomEditControlPanel.BackRequested += HandleRoomEditBackRequested;
         }
 
         public void HandleAddRoomClick(object sender,  RoutedEventArgs e)
@@ -28,6 +29,25 @@ namespace InnManager.WpfApp.Controls
             AddRoomWindow addRoomWin = new AddRoomWindow();
             addRoomWin.DataContext = DataContext;
             addRoomWin.ShowDialog();
+        }
+
+        public void HandleEditClick(object sender, RoutedEventArgs e)
+        {
+            if(RoomsDataGrid.SelectedItem is Rooms.Room room)
+            {
+                RoomEditControlPanel.DataContext = room;
+                RoomEditControlPanel.Visibility = Visibility.Visible;
+                RoomsControlPanel.Visibility = Visibility.Hidden;
+            }
+        }
+
+        public void HandleRoomEditBackRequested(object? sender, EventArgs e)
+        {
+            if(sender is Editing.RoomEditControl editControl)
+            {
+                editControl.Visibility = Visibility.Hidden;
+                RoomsControlPanel.Visibility = Visibility.Visible;
+            }
         }
 
 

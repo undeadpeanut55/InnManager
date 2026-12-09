@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:InnManager.WpfApp" 
         xmlns:local1="clr-namespace:InnManager.WpfApp.Controls"
-        mc:Ignorable="d"
+    mc:Ignorable="d"
         Title="InnManager" Height="720" Width="1080" MinHeight="720" MinWidth="1080">
 
     <DockPanel>

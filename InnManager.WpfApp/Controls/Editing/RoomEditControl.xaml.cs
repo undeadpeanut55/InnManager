@@ -18,9 +18,19 @@ namespace InnManager.WpfApp.Controls.Editing
     /// </summary>
     public partial class RoomEditControl : UserControl
     {
+
+        public event EventHandler? BackRequested;
+
         public RoomEditControl()
         {
             InitializeComponent();
         }
+
+        public void HandleBackToRoomsClick(object sender, RoutedEventArgs e)
+        {
+            BackRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+
     }
 }

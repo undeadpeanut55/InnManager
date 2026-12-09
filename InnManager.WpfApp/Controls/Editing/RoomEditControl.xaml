@@ -10,14 +10,14 @@
     <DockPanel Background="Azure">
         <StackPanel DockPanel.Dock="Top">
 
-            <Button Content="&lt;- Back to Rooms"/>
+            <Button Click="HandleBackToRoomsClick" Content="&lt;- Back to Rooms"/>
             <TextBlock Text="Edit Room"/>
 
         </StackPanel>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
             <Button Content="Save"/>
-            <Button Content="Back to Rooms"/>
+            <Button Click="HandleBackToRoomsClick" Content="Back to Rooms"/>
         </WrapPanel>
 
         <Grid>
@@ -28,27 +28,27 @@
 
             <StackPanel Grid.Column="0">
                 <TextBlock Text="Room Number"/>
-                <TextBox/>
+                <TextBox Text="{Binding RoomNumber}"/>
 
                 <TextBlock Text="Room Type"/>
                 <ComboBox/>
 
                 <TextBlock Text="Floor"/>
-                <TextBox/>
+                <TextBox Text="{Binding Floor}"/>
 
                 <TextBlock Text="Capacity (Number of Guests)"/>
-                <TextBox/>
+                <TextBox Text="{Binding Capacity}"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
                 <TextBlock Text="Rate per Night ($)"/>
-                <TextBox/>
+                <TextBox Text="{Binding NightlyRate}"/>
 
                 <TextBlock Text="Status"/>
                 <ComboBox/>
 
-                <CheckBox Content="Is Clean"/>
-                <CheckBox Content="Has Balcony"/>
+                <CheckBox IsChecked="{Binding IsClean}" Content="Is Clean"/>
+                <CheckBox IsChecked="{Binding HasBalcony}" Content="Has Balcony"/>
 
                 <TextBlock Text="Notes (Optional)"/>
                 <TextBox/>
@@ -56,4 +56,8 @@
         </Grid>
         
     </DockPanel>
+    
+    
+
+    
 </UserControl>

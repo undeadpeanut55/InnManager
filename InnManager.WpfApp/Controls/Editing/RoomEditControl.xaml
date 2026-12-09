@@ -44,13 +44,13 @@
 
             <StackPanel Grid.Column="0">
                 <TextBlock Text="Room Number"/>
-                <TextBox Text="{Binding RoomNumber}"/>
+                <TextBox x:Name="RoomNumberInput" Text="{Binding RoomNumber, Mode=TwoWay}"/>
 
                 <TextBlock Text="Room Type"/>
-                <ComboBox ItemsSource="{Binding Source={StaticResource roomTypes}}" SelectedValue="{Binding RoomType}"/>
+                <ComboBox x:Name="RoomTypeInput" ItemsSource="{Binding Source={StaticResource roomTypes}}" SelectedValue="{Binding RoomType}"/>
 
                 <TextBlock Text="Floor"/>
-                <TextBox Text="{Binding Floor}"/>
+                <TextBox x:Name="FloorInput" Text="{Binding Floor}"/>
 
                 <TextBlock Text="Capacity (Number of Guests)"/>
                 <TextBox x:Name="CapacityInput" Text="{Binding Capacity}"/>
@@ -58,13 +58,13 @@
 
             <StackPanel Grid.Column="1">
                 <TextBlock Text="Rate per Night ($)"/>
-                <TextBox Text="{Binding NightlyRate}"/>
+                <TextBox x:Name="RateInput" Text="{Binding NightlyRate}"/>
 
                 <TextBlock Text="Status"/>
-                <ComboBox ItemsSource="{Binding Source={StaticResource statuses}}" SelectedValue="{Binding Status}"/>
+                <ComboBox x:Name="StatusInput" ItemsSource="{Binding Source={StaticResource statuses}}" SelectedValue="{Binding Status}"/>
 
-                <CheckBox IsChecked="{Binding IsClean}" Content="Is Clean"/>
-                <CheckBox IsChecked="{Binding HasBalcony}" Content="Has Balcony"/>
+                <CheckBox x:Name="IsCleanInput" IsChecked="{Binding IsClean}" Content="Is Clean"/>
+                <CheckBox x:Name="HasBalconyInput" IsChecked="{Binding HasBalcony}" Content="Has Balcony"/>
 
                 <TextBlock Text="Notes (Optional)"/>
                 <TextBox/>

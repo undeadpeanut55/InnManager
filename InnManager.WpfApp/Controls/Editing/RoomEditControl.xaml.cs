@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Accessibility;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -21,7 +22,15 @@ namespace InnManager.WpfApp.Controls.Editing
 
         public event EventHandler? BackRequested;
 
-        private Rooms.Room _roomData = new();
+        private string _roomNum = "";
+        private int _floor = 0;
+        private Enums.RoomType _type = 0;
+        private Enums.RoomStatus _status = 0;
+        private bool _balcony = false;
+        private bool _clean = false;
+        private int _cap = 0;
+        private decimal _rate = 0m;
+
 
         public RoomEditControl()
         {
@@ -30,8 +39,7 @@ namespace InnManager.WpfApp.Controls.Editing
 
         public void HandleBackToRoomsClick(object sender, RoutedEventArgs e)
         {
-
-            //Name all the inputs then reset them back to the values in the saved _roomData
+            ReassignAllValues();
 
             BackRequested?.Invoke(this, EventArgs.Empty);
         }
@@ -39,10 +47,32 @@ namespace InnManager.WpfApp.Controls.Editing
 
         public void HandleOpenEditRequest(object? sender, Rooms.Room r)
         {
-            _roomData = r;
+            _roomNum = r.RoomNumber;
+            _floor = r.Floor;
+            _type = r.RoomType;
+            _status = r.Status;
+            _balcony = r.HasBalcony;
+            _clean = r.IsClean;
+            _cap = r.Capacity;
+            _rate = r.NightlyRate;
         }
 
 
+
+        public void ReassignAllValues()
+        {
+            if (DataContext is Rooms.Room room)
+            {
+                room.RoomNumber = _roomNum;
+                room.RoomType = _type;
+                room.Floor= _floor;
+                room.Capacity = _cap;
+                room.IsClean = _clean;
+                room.HasBalcony= _balcony;
+                room.Status= _status;
+                room.NightlyRate= _rate;
+            }
+        }
 
     }
 }

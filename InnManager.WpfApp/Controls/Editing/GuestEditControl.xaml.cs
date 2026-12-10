@@ -61,8 +61,14 @@ namespace InnManager.WpfApp.Controls.Editing
 
         public void HandleSaveClick(object sender, RoutedEventArgs e)
         {
+            if(DataContext is Guests.Guest g)
+            {
+
+
+
 
             SaveRequested?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         public void ReassignValues()

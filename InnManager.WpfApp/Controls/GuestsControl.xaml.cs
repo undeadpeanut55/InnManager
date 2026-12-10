@@ -19,9 +19,24 @@ namespace InnManager.WpfApp.Controls
     /// </summary>
     public partial class GuestsControl : UserControl
     {
+        public event EventHandler? OpenEditRequest;
         public GuestsControl()
         {
             InitializeComponent();
+
+            OpenEditRequest += EditControl.HandleOpenRequest;
+        }
+
+        public void HandleEditClick(object sender, RoutedEventArgs e)
+        {
+            if(GuestsDataGrid.SelectedItem is Guests.Guest g)
+            {
+                EditControl.DataContext = g;
+                EditControl.Visibility = Visibility.Visible;
+                GuestsPanel.Visibility = Visibility.Hidden;
+                OpenEditRequest?.Invoke(this, EventArgs.Empty);
+            }
+
         }
 
         public void HandleAddGuestClick(object sender, RoutedEventArgs e)

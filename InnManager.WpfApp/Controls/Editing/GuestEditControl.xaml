@@ -9,14 +9,14 @@
     <DockPanel Background="Azure">
         <StackPanel DockPanel.Dock="Top">
 
-            <Button Content="&lt;- Back to Guests"/>
+            <Button Click="HandleBackClick" Content="&lt;- Back to Guests"/>
             <TextBlock Text="Edit Guest"/>
 
         </StackPanel>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Content="Save"/>
-            <Button Content="Back to Guests"/>
+            <Button Click="HandleSaveClick" Content="Save"/>
+            <Button Click="HandleBackClick" Content="Back to Guests"/>
         </WrapPanel>
 
         <Grid>
@@ -28,34 +28,34 @@
             <StackPanel Grid.Column="0">
                 
                 <TextBlock Text="Guest ID"/>
-                <TextBox/>
+                <TextBox x:Name="GuestInput" Text="{Binding GuestID}"/>
 
                 <TextBlock Text="First Name"/>
-                <TextBox/>
+                <TextBox x:Name="FirstNameInput" Text="{Binding FirstName}"/>
 
                 <TextBlock Text="Last Name"/>
-                <TextBox/>
+                <TextBox x:Name="LastNameInput" Text="{Binding LastName}"/>
 
                 <TextBlock Text="Phone"/>
-                <TextBox/>
+                <TextBox x:Name="PhoneInput" Text="{Binding PhoneNumber}"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
                 
                 <TextBlock Text="Email"/>
-                <TextBox/>
+                <TextBox x:Name="EmailInput" Text="{Binding Email}"/>
 
                 <TextBlock Text="Address"/>
-                <TextBox/>
+                <TextBox x:Name="AddressInput" Text="{Binding Address}"/>
 
                 <TextBlock Text="ID Type"/>
-                <ComboBox/>
+                <ComboBox x:Name="IDTypeInput"/>
 
                 <TextBlock Text="ID Number"/>
-                <TextBox/>
+                <TextBox x:Name="IDNumberInput" Text="{Binding IDNumber}"/>
 
 
-                <CheckBox Content="Currently Checkde In"/>
+                <CheckBox x:Name="CheckedInInput" Content="Currently Checked In" IsChecked="{Binding IsCheckedIn}"/>
 
             </StackPanel>
 

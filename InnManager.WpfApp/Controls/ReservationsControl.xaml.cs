@@ -19,9 +19,29 @@ namespace InnManager.WpfApp.Controls
     /// </summary>
     public partial class ReservationsControl : UserControl
     {
+        public event EventHandler? OpenEditControl;
+
         public ReservationsControl()
         {
             InitializeComponent();
+
+            this.OpenEditControl += EditControl.HandleOpenEdit;
+
+            EditControl.BackRequested += HandleBackRequested;
+            EditControl.SaveRequested += HandleBackRequested;
+
+            this.IsVisibleChanged += HandleChangeControl;
+        }
+
+        public void HandleChangeControl(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if(e.NewValue is bool isVis && isVis && EditControl.Visibility == Visibility.Visible)
+            {
+                EditControl.ReassignValues();
+                EditControl.Visibility = Visibility.Hidden;
+                ReservationsPanel.Visibility = Visibility.Visible;
+
+            }
         }
 
         public void HandleAddReservationClick(object? sender, RoutedEventArgs e)
@@ -31,6 +51,15 @@ namespace InnManager.WpfApp.Controls
             AddRes.ShowDialog();
         }
 
+        public void HandleBackRequested(object? sender, EventArgs e)
+        {
+            if(sender is Editing.ReservationEditControl editCtrl)
+            {
+                editCtrl.Visibility = Visibility.Hidden;
+                ReservationsPanel.Visibility = Visibility.Visible;
+            }
+        }
+
         public void HandleEditClick(object? sender, RoutedEventArgs e)
         {
             if(ReservationsDataGrid.SelectedItem is Reservations.Reservation reservation)
@@ -38,6 +67,8 @@ namespace InnManager.WpfApp.Controls
                 EditControl.DataContext = reservation;
                 EditControl.Visibility = Visibility.Visible;
                 ReservationsPanel.Visibility = Visibility.Hidden;
+
+                OpenEditControl?.Invoke(this, EventArgs.Empty);
             }
         }
 

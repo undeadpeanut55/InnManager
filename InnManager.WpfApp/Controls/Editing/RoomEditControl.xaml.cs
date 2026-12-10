@@ -66,16 +66,20 @@ namespace InnManager.WpfApp.Controls.Editing
             }
         }
 
-        public void HandleOpenEditRequest(object? sender, Rooms.Room r)
+        public void HandleOpenEditRequest(object? sender, EventArgs e)
         {
-            _roomNum = r.RoomNumber;
-            _floor = r.Floor;
-            _type = r.RoomType;
-            _status = r.Status;
-            _balcony = r.HasBalcony;
-            _clean = r.IsClean;
-            _cap = r.Capacity;
-            _rate = r.NightlyRate;
+            if (DataContext is Rooms.Room r)
+            {
+
+                _roomNum = r.RoomNumber;
+                _floor = r.Floor;
+                _type = r.RoomType;
+                _status = r.Status;
+                _balcony = r.HasBalcony;
+                _clean = r.IsClean;
+                _cap = r.Capacity;
+                _rate = r.NightlyRate;
+            }
         }
 
         public void ReassignAllValues()
@@ -95,7 +99,7 @@ namespace InnManager.WpfApp.Controls.Editing
 
         public void OpenInvalidDataWindow(string text)
         {
-            Windows.DataInvalidWindow diw = new Windows.DataInvalidWindow();
+            var diw = new Windows.DataInvalidWindow();
             diw.DescriptionBlock.Text = text;
             diw.ShowDialog();
         }

@@ -7,17 +7,18 @@
              xmlns:local1="clr-namespace:InnManager.WpfApp.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
+    
     <DockPanel Background="Azure">
         <StackPanel DockPanel.Dock="Top">
 
-            <Button Content="&lt;- Back to Reservations"/>
+            <Button Click="HandleBackClick" Content="&lt;- Back to Reservations"/>
             <TextBlock Text="Edit Reservation"/>
 
         </StackPanel>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Content="Save"/>
-            <Button Content="Back to Reservations"/>
+            <Button Click="HandleSaveClick" Content="Save"/>
+            <Button Click="HandleBackClick" Content="Back to Reservations"/>
         </WrapPanel>
 
         <Grid>
@@ -28,30 +29,32 @@
 
             <StackPanel Grid.Column="0">
                 <TextBlock Text="Reservations #"/>
-                <TextBox x:Name="ReservastionNumberInput"/>
+                <TextBox IsReadOnly="True" x:Name="ReservastionNumberInput" Text="{Binding ReservationNumber}"/>
 
                 <TextBlock Text="Guest Name"/>
-                <ComboBox x:Name="GuestInput" ItemsSource="{Binding DataContext.Rooms, RelativeSource={RelativeSource AncestorType={x:Type local1:ReservationsControl}}}"/>
+                <ComboBox x:Name="GuestInput" ItemsSource="{Binding DataContext.Guests, RelativeSource={RelativeSource AncestorType={x:Type local1:ReservationsControl}}}"/>
 
                 <TextBlock Text="Room"/>
-                <ComboBox x:Name="RoomInput"/>
+                <ComboBox x:Name="RoomInput" ItemsSource="{Binding DataContext.Rooms, RelativeSource={RelativeSource AncestorType={x:Type local1:ReservationsControl}}}"/>
 
                 <TextBlock Text="Check-In Date"/>
-                <DatePicker x:Name="CheckInInput"/>
+                <DatePicker x:Name="CheckInInput" SelectedDate="{Binding CheckInDate}"/>
 
                 <TextBlock Text="Check-Out Date"/>
-                <DatePicker x:Name="CheckOutInput"/>
+                <DatePicker x:Name="CheckOutInput" SelectedDate="{Binding CheckOutDate}"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
                 <TextBlock Text="Number of Guests"/>
-                <TextBox x:Name="GuestNumInput"/>
+                <TextBox x:Name="GuestNumInput" Text="{Binding NumberOfGuests}"/>
 
                 <TextBlock Text="Status"/>
                 <ComboBox x:Name="StatusInput"/>
 
+
+
                 <TextBlock Text="Total Amount ($)"/>
-                <TextBox x:Name="AmountInput"/>
+                <TextBox x:Name="AmountInput" Text="{Binding TotalAmount}"/>
             </StackPanel>
 
 

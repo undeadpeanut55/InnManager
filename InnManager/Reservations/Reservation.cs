@@ -153,13 +153,13 @@ namespace InnManager.Reservations
             }
         }
 
-        public decimal Rate {  get; init; } = decimal.Zero;
-
         public decimal TotalAmount
         {
-            get
+            get;
+            set
             {
-                return (CheckOutDate - CheckInDate).Days * Rate;
+                field = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(TotalAmount)));
             }
         }
 

@@ -95,7 +95,7 @@ namespace InnManager.WpfApp
                 CheckInDate = new DateTime(2026,12,1),
                 CheckOutDate = new DateTime(2026,12,8),
                 ReservationNumber = "RES-Gr-890-101",
-                Rate = 100,
+                TotalAmount = (new DateTime(2026, 12, 8) - new DateTime(2026, 12, 1)).Days * 100,
                 IsConfirmed = true
             };
 

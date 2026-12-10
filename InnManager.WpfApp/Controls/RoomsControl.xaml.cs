@@ -18,7 +18,7 @@ namespace InnManager.WpfApp.Controls
     /// </summary>
     public partial class RoomsControl : UserControl
     {
-        public event EventHandler<Rooms.Room>? OpenEditRequest;
+        public event EventHandler? OpenEditRequest;
  
         public RoomsControl()
         {
@@ -26,6 +26,18 @@ namespace InnManager.WpfApp.Controls
             RoomEditControlPanel.BackRequested += HandleRoomEditBackRequested;
             this.OpenEditRequest += RoomEditControlPanel.HandleOpenEditRequest;
             RoomEditControlPanel.SaveRequested += HandleRoomEditBackRequested;
+
+            this.IsVisibleChanged += HandleChangeControl;
+        }
+
+        public void HandleChangeControl(object? sender, DependencyPropertyChangedEventArgs e)
+        {
+            if(e.NewValue is bool isVis && isVis && RoomEditControlPanel.Visibility==Visibility.Visible)
+            {
+                RoomEditControlPanel.ReassignAllValues();
+                RoomEditControlPanel.Visibility = Visibility.Hidden;
+                RoomsControlPanel.Visibility = Visibility.Visible;
+            }
         }
 
         public void HandleAddRoomClick(object sender,  RoutedEventArgs e)
@@ -42,7 +54,7 @@ namespace InnManager.WpfApp.Controls
                 RoomEditControlPanel.DataContext = room;
                 RoomEditControlPanel.Visibility = Visibility.Visible;
                 RoomsControlPanel.Visibility = Visibility.Hidden;
-                OpenEditRequest?.Invoke(this, room);
+                OpenEditRequest?.Invoke(this, EventArgs.Empty);
                 
             }
         }

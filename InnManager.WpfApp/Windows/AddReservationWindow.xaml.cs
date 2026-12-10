@@ -66,7 +66,7 @@ namespace InnManager.WpfApp.Windows
                                         CheckInDate = inDate,
                                         CheckOutDate = outDate,
                                         ReservationNumber = "RES-" + guest.GuestID.Substring(4) + "-" + room.RoomNumber,
-                                        Rate = room.NightlyRate
+                                        TotalAmount = room.NightlyRate * (outDate - inDate).Days
                                     };
 
                                     switch (StatusInput.SelectedValue.ToString())

@@ -21,15 +21,15 @@ namespace InnManager.WpfApp.Controls.Editing
         public event EventHandler? SaveRequested;
         public event EventHandler? BackRequested;
 
-        private string _guest;
-        private string _first;
-        private string _last;
-        private string _phone;
-        private string _email;
-        private string _address;
-        private string _idNum;
-        private Enums.IDType _idType;
-        private bool _checked;
+        private string _guest = "";
+        private string _first = "";
+        private string _last = "";
+        private string _phone = "";
+        private string _email = "";
+        private string _address = "";
+        private string _idNum = "";
+        private Enums.IDType _idType = Enums.IDType.Other;
+        private bool _checked = false;
 
         public GuestEditControl()
         {
@@ -59,11 +59,34 @@ namespace InnManager.WpfApp.Controls.Editing
             BackRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /*
+                    private string _guest = "";
+        private string _first = "";
+        private string _last = "";
+        private string _phone = "";
+        private string _email = "";
+        private string _address = "";
+        private string _idNum = "";
+        private Enums.IDType _idType = Enums.IDType.Other;
+        private bool _checked = false;
+
+        */
+
         public void HandleSaveClick(object sender, RoutedEventArgs e)
         {
             if(DataContext is Guests.Guest g)
             {
+                if (_idNum.IsWhiteSpace())
+                {
+                    OpenDataInvalidWindow("ID Number is Invalid");
+                    return;
+                }
 
+                if (_address.IsWhiteSpace())
+                {
+                    OpenDataInvalidWindow("Address in Invalid");
+                    return;
+                }
 
 
 

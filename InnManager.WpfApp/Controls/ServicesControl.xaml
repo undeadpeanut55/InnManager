@@ -4,82 +4,90 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls"
+             xmlns:local1="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
+        <Grid x:Name="ServicesPanel">
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <TextBlock Text="Services" FontSize="35" FontWeight="Bold" Background="LightBlue" Grid.Row="0" Grid.ColumnSpan="2"/>
-
-        <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" Background="Linen">
-            <WrapPanel.Resources>
-                <Style TargetType="Button">
-                    <Setter Property="FontSize" Value="15"/>
-                    <Setter Property="Margin" Value="10"/>
-                    <Setter Property="Height" Value="25"/>
-                </Style>
-            </WrapPanel.Resources>
-            <Button Click="HandleAddServiceClick" Content="Add Service"/>
-            <Button Content="Edit"/>
-            <Button Content="Delete"/>
-            <Button Content="Refresh"/>
-
-        </WrapPanel>
-
-        <TextBox Height="25" FontSize="15" Grid.Row="1" Grid.Column="1" Width="250" Text="Search service name or category... "/>
-
-        <Grid Grid.ColumnSpan="2" Grid.Row="2" Background="LightBlue">
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="25"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="25"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Text="Service Name"/>
-            <TextBlock Text="Description" Grid.Column="1"/>
-            <TextBlock Text="Price ($)" Grid.Column="2"/>
-            <TextBlock Text="Available" Grid.Column="3"/>
-            <TextBlock Text="Category" Grid.Column="4"/>
+            <TextBlock Text="Services" FontSize="35" FontWeight="Bold" Background="LightBlue" Grid.Row="0" Grid.ColumnSpan="2"/>
 
-            <DataGrid HeadersVisibility="None" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding Path=Services}" Grid.Row="1" Grid.ColumnSpan="5">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Width="*" Binding="{Binding ServiceName}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Description}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Price}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding IsAvailable}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Category}"/>
-                </DataGrid.Columns>
-            </DataGrid>
+            <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" Background="Linen">
+                <WrapPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="FontSize" Value="15"/>
+                        <Setter Property="Margin" Value="10"/>
+                        <Setter Property="Height" Value="25"/>
+                    </Style>
+                </WrapPanel.Resources>
+                <Button Click="HandleAddServiceClick" Content="Add Service"/>
+                <Button Click="HandleEditClick" Content="Edit"/>
+                <Button Content="Delete"/>
+                <Button Content="Refresh"/>
 
-            <TextBlock Grid.ColumnSpan="8" Grid.Row="2" >
-                <TextBlock.Text>
-                    <MultiBinding StringFormat="{}Total Services: {0}">
-                        <Binding Path="Services.Count"/>
-                    </MultiBinding>
-                </TextBlock.Text>
-            </TextBlock>
+            </WrapPanel>
+
+            <TextBox Height="25" FontSize="15" Grid.Row="1" Grid.Column="1" Width="250" Text="Search service name or category... "/>
+
+            <Grid Grid.ColumnSpan="2" Grid.Row="2" Background="LightBlue">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="25"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Service Name"/>
+                <TextBlock Text="Description" Grid.Column="1"/>
+                <TextBlock Text="Price ($)" Grid.Column="2"/>
+                <TextBlock Text="Available" Grid.Column="3"/>
+                <TextBlock Text="Category" Grid.Column="4"/>
+
+                <DataGrid x:Name="ServiceDataGrid" HeadersVisibility="None" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding Path=Services}" Grid.Row="1" Grid.ColumnSpan="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Width="*" Binding="{Binding ServiceName}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding Description}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding Price}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding IsAvailable}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding Category}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.ColumnSpan="8" Grid.Row="2" >
+                    <TextBlock.Text>
+                        <MultiBinding StringFormat="{}Total Services: {0}">
+                            <Binding Path="Services.Count"/>
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+
+            </Grid>
 
         </Grid>
 
+
+        <local1:ServiceEditControl x:Name="EditControl" Visibility="Hidden"/>
     </Grid>
 
 </UserControl>

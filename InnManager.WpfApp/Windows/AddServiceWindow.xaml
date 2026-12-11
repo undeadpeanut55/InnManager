@@ -9,6 +9,8 @@
         mc:Ignorable="d"
         Title="AddServiceWindow" Height="450" Width="450">
 
+
+
     <Window.Resources>
         <ObjectDataProvider x:Key="serviceCategories" MethodName="GetValues" ObjectType="{x:Type system:Enum}">
             <ObjectDataProvider.MethodParameters>

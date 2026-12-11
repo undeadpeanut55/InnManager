@@ -4,19 +4,34 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
+    xmlns:system="clr-namespace:System;assembly=mscorlib"
+        xmlns:enum="clr-namespace:InnManager.Enums;assembly=InnManager"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
+
+
+
+
+
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="serviceCategories" MethodName="GetValues" ObjectType="{x:Type system:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="enum:ServiceCategory"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+
     <DockPanel Background="Azure">
         <StackPanel DockPanel.Dock="Top">
 
-            <Button Content="&lt;- Back to Services"/>
+            <Button Click="HandleBackClick" Content="&lt;- Back to Services"/>
             <TextBlock Text="Edit Service"/>
 
         </StackPanel>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Content="Save"/>
-            <Button Content="Back to Services"/>
+            <Button Click="HandleSaveClick" Content="Save"/>
+            <Button Click="HandleBackClick" Content="Back to Services"/>
         </WrapPanel>
 
         <Grid>
@@ -28,23 +43,23 @@
             <StackPanel Grid.Column="0">
 
                 <TextBlock Text="Service Name"/>
-                <TextBox/>
+                <TextBox x:Name="NameInput" Text="{Binding ServiceName}"/>
 
                 <TextBlock Text="Description"/>
-                <TextBox/>
+                <TextBox x:Name="DescriptionInput" Text="{Binding Description}"/>
 
             </StackPanel>
 
             <StackPanel Grid.Column="1">
 
                 <TextBlock Text="Price ($)"/>
-                <TextBox/>
+                <TextBox x:Name="PriceInput" Text="{Binding Price}"/>
 
                 <TextBlock Text="Available"/>
-                <ComboBox/>
+                <ComboBox x:Name="IsAvailableInput" />
 
                 <TextBlock Text="Category"/>
-                <ComboBox/>
+                <ComboBox x:Name="CategoryInput" ItemsSource="{Binding Source={StaticResource serviceCategories}}" SelectedItem="{Binding Category}" />
 
             </StackPanel>
 

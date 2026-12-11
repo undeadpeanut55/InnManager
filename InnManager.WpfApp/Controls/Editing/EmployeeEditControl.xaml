@@ -4,19 +4,32 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:enum="clr-namespace:InnManager.Enums;assembly=InnManager"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
+
+
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="employeePosition" MethodName="GetValues" ObjectType="{x:Type system:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="enum:EmployeePosition"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+
+
     <DockPanel Background="Azure">
         <StackPanel DockPanel.Dock="Top">
 
-            <Button Content="&lt;- Back to Employees"/>
+            <Button Click="HandleBackClick" Content="&lt;- Back to Employees"/>
             <TextBlock Text="Edit Employee"/>
 
         </StackPanel>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Content="Save"/>
-            <Button Content="Back to Employees"/>
+            <Button Click="HandleSaveClick" Content="Save"/>
+            <Button Click="HandleBackClick" Content="Back to Employees"/>
         </WrapPanel>
 
         <Grid>
@@ -37,7 +50,7 @@
                 <TextBox x:Name="LastNameInput" Text="{Binding LastName}"/>
 
                 <TextBlock Text="Position"/>
-                <ComboBox x:Name="PositionInput" SelectedItem="{Binding Position}"/>
+                <ComboBox x:Name="PositionInput" SelectedItem="{Binding Position}" ItemsSource="{Binding Source={StaticResource employeePosition}}"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
@@ -55,9 +68,6 @@
                 <ComboBox x:Name="StatusInput"/>
 
             </StackPanel>
-
-
-
 
         </Grid>
 

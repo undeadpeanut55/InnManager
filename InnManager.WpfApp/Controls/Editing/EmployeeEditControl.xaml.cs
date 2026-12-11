@@ -25,9 +25,10 @@ namespace InnManager.WpfApp.Controls.Editing
         public EmployeeEditControl()
         {
             InitializeComponent();
+
+            StatusInput.ItemsSource = new string[] { "Active", "Inactive" };
         }
 
-        private string _id = "";
         private string _first = "";
         private string _last = "";
         private string _email = "";
@@ -39,7 +40,16 @@ namespace InnManager.WpfApp.Controls.Editing
 
         public void HandleSaveClick(object sender, RoutedEventArgs e)
         {
-            //data validate & make diw method
+            if (FirstNameInput.Text.IsWhiteSpace()) { OpenDataInvalidWindow("First Name is Invalid"); return; }
+            if (LastNameInput.Text.IsWhiteSpace()) { OpenDataInvalidWindow("Last Name is Invalid"); return; }
+            if (EmailInput.Text.IsWhiteSpace()) { OpenDataInvalidWindow("Email is Invalid"); return; }
+            if (PhoneInput.Text.IsWhiteSpace()) { OpenDataInvalidWindow("Phone Number is Invalid"); return; }
+            if(DataContext is Employees.Employee emp)
+            {
+                if (StatusInput.SelectedItem.ToString() == "Active") { emp.IsActive = true; }
+                else { emp.IsActive = false; }
+            }
+
 
             SaveRequested?.Invoke(this, EventArgs.Empty);
 
@@ -58,17 +68,42 @@ namespace InnManager.WpfApp.Controls.Editing
             if (DataContext is Employees.Employee employee)
             {
                 InitializeValues(employee);
+                if (_active) { StatusInput.SelectedItem = "Active"; }
+                else { StatusInput.SelectedItem = "Inactive"; }
             }
+            else { OpenDataInvalidWindow("Employee Selection is Invalid"); BackRequested?.Invoke(this, EventArgs.Empty); }
+        }
+
+        private void OpenDataInvalidWindow(string text)
+        {
+            var diw = new Windows.DataInvalidWindow();
+            diw.DescriptionBlock.Text = text;
+            diw.ShowDialog();
         }
 
         public void InitializeValues(Employees.Employee e)
         {
-            //init vals
+            _first = e.FirstName;
+            _last = e.LastName;
+            _email = e.Email;
+            _phone = e.PhoneNumber;
+            _active = e.IsActive;
+            _date = e.HireDate;
+            _position = e.Position;
         }
 
         public void ReassignValues()
         {
-            //reass vals
+            if (DataContext is Employees.Employee e)
+            {
+                e.FirstName = _first;
+                e.LastName = _last;
+                e.Email = _email;
+                e.PhoneNumber = _phone;
+                e.IsActive = _active;
+                e.HireDate = _date;
+                e.Position = _position;
+            }
         }
     }
 }

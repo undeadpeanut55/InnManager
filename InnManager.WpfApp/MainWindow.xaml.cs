@@ -107,7 +107,7 @@ namespace InnManager.WpfApp
                 PhoneNumber = "6204401557",
                 Position = Enums.EmployeePosition.Manager,
                 HireDate = new DateTime(2026,12,1),
-                EmployeeID = "",
+                EmployeeID = "EMP-Ar-557",
                 IsActive = true
             };
 

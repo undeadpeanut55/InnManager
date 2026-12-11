@@ -33,9 +33,9 @@
                     </Style>
                 </WrapPanel.Resources>
                 <Button Click="HandleNewPaymentClick" Content="+ New Payment"/>
-                <Button Click="HandleViewClick" Content="View"/>
+                <Button Content="View"/>
                 <Button Content="Receipt"/>
-                <Button Content="Refund"/>
+                <Button Click="HandleRefundClick" Content="Refund"/>
                 <Button Content="Refresh"/>
 
             </WrapPanel>

@@ -38,7 +38,7 @@ namespace InnManager.WpfApp.Controls
             }
         }
 
-        public void HandleViewClick(object sender, RoutedEventArgs e)
+        public void HandleRefundClick(object sender, RoutedEventArgs e)
         {
             if(PaymentsDataGrid.SelectedItem is PaymentWithInvoice pwi)
             {

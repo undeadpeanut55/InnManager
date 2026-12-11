@@ -9,14 +9,14 @@
     <DockPanel Background="Azure">
         <StackPanel DockPanel.Dock="Top">
 
-            <Button Content="&lt;- Back to Payments"/>
+            <Button Click="HandleBackClick" Content="&lt;- Back to Payments"/>
             <TextBlock Text="Refund Payment"/>
 
         </StackPanel>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Content="Confirm Refund"/>
-            <Button Content="Back to Payments"/>
+            <Button Click="HandleConfirmClick" Content="Confirm Refund"/>
+            <Button Click="HandleBackClick" Content="Back to Payments"/>
         </WrapPanel>
 
         <Grid>
@@ -28,28 +28,28 @@
             <StackPanel Grid.Column="0">
 
                 <TextBlock Text="Invoice Number"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding }"/>
 
                 <TextBlock Text="Guest Name"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding }"/>
 
                 <TextBlock Text="Payment Date"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding Date}"/>
 
                 <TextBlock Text="Payment Method"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding PaymentMethod}"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
 
                 <TextBlock Text="Amount ($)"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding Amount}"/>
 
                 <TextBlock Text="Status"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding Status}"/>
 
                 <TextBlock Text="Reference Number"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding ReferenceNumber}"/>
 
             </StackPanel>
 

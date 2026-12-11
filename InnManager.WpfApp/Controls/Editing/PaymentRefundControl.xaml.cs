@@ -22,5 +22,15 @@ namespace InnManager.WpfApp.Controls.Editing
         {
             InitializeComponent();
         }
+
+        public void HandleBackClick(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        public void HandleConfirmClick(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

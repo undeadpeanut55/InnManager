@@ -20,11 +20,39 @@ namespace InnManager.WpfApp.Controls
     public partial class GuestsControl : UserControl
     {
         public event EventHandler? OpenEditRequest;
+
         public GuestsControl()
         {
             InitializeComponent();
 
             OpenEditRequest += EditControl.HandleOpenRequest;
+            EditControl.BackRequested += HandleBackRequested;
+            EditControl.SaveRequested += HandleBackRequested;
+
+            IsVisibleChanged += HandleChangeControl;
+
+        }
+
+        private void HandleChangeControl(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if(e.NewValue is bool isVis && isVis)
+            {
+                if(EditControl.Visibility == Visibility.Visible)
+                {
+                    EditControl.ReassignValues();
+                    EditControl.Visibility = Visibility.Hidden;
+                    GuestsPanel.Visibility = Visibility.Visible;
+                }
+            }
+        }
+
+        public void HandleBackRequested(object? sender, EventArgs e)
+        {
+            if(sender is Editing.GuestEditControl editCtrl)
+            {
+                editCtrl.Visibility = Visibility.Hidden;
+                GuestsPanel.Visibility = Visibility.Visible;
+            }
         }
 
         public void HandleEditClick(object sender, RoutedEventArgs e)

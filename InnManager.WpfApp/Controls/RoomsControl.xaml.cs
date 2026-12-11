@@ -24,10 +24,10 @@ namespace InnManager.WpfApp.Controls
         {
             InitializeComponent();
             RoomEditControlPanel.BackRequested += HandleRoomEditBackRequested;
-            this.OpenEditRequest += RoomEditControlPanel.HandleOpenEditRequest;
+            OpenEditRequest += RoomEditControlPanel.HandleOpenEditRequest;
             RoomEditControlPanel.SaveRequested += HandleRoomEditBackRequested;
 
-            this.IsVisibleChanged += HandleChangeControl;
+            IsVisibleChanged += HandleChangeControl;
         }
 
         public void HandleChangeControl(object? sender, DependencyPropertyChangedEventArgs e)

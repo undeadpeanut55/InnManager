@@ -87,7 +87,26 @@ namespace InnManager.WpfApp.Controls.Editing
                     OpenDataInvalidWindow("Address in Invalid");
                     return;
                 }
-
+                if (_first.IsWhiteSpace())
+                {
+                    OpenDataInvalidWindow("First Name is Invalid");
+                    return;
+                }
+                if(_last.IsWhiteSpace())
+                {
+                    OpenDataInvalidWindow("Last Name is Invalid");
+                    return;
+                }
+                if (_phone.IsWhiteSpace())
+                {
+                    OpenDataInvalidWindow("Phone Number is Invalid");
+                    return;
+                }
+                if (_email.IsWhiteSpace())
+                {
+                    OpenDataInvalidWindow("Email is Invalid");
+                    return;
+                }
 
 
             SaveRequested?.Invoke(this, EventArgs.Empty);

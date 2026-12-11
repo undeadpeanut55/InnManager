@@ -33,7 +33,7 @@
                     </Style>
                 </WrapPanel.Resources>
                 <Button Click="HandleAddGuestClick" Content="Add Guest"/>
-                <Button Content="Edit"/>
+                <Button Click="HandleEditClick" Content="Edit"/>
                 <Button Content="Delete"/>
                 <Button Content="Refresh"/>
 

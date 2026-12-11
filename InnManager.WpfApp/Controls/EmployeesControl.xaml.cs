@@ -19,15 +19,55 @@ namespace InnManager.WpfApp.Controls
     /// </summary>
     public partial class EmployeesControl : UserControl
     {
+        public event EventHandler? EditRequested;
+
         public EmployeesControl()
         {
             InitializeComponent();
+
+
+            EditRequested += EditControl.HandleEditRequested;
+            EditControl.SaveRequested += HandleBackRequested;
+            EditControl.BackRequested += HandleBackRequested;
+            IsVisibleChanged += HandleControlChange;
+        }
+
+        public void HandleControlChange(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if(e.NewValue is bool isVis && isVis && EditControl.Visibility == Visibility.Visible)
+            {
+                EditControl.Visibility = Visibility.Hidden;
+                EmployeesPanel.Visibility = Visibility.Visible;
+
+                EditControl.ReassignValues();
+            }
+        }
+
+        public void HandleBackRequested(object? sender, EventArgs e)
+        {
+            if(sender is Editing.EmployeeEditControl editCtrl)
+            {
+                editCtrl.Visibility = Visibility.Hidden;
+                EmployeesPanel.Visibility= Visibility.Visible;
+            }
+        }
+
+
+        public void HandleEditClick(object sender, RoutedEventArgs e)
+        {
+            if(EmployeesDataGrid.SelectedItem is Employees.Employee emp)
+            {
+                EditControl.DataContext = emp;
+                EditControl.Visibility = Visibility.Visible;
+                EmployeesPanel.Visibility = Visibility.Hidden;
+
+                EditRequested?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         public void HandleNewEmployeeClick(object? sender, RoutedEventArgs e)
         {
-            var empWin = new AddEmployeeWindow();
-            empWin.DataContext = DataContext;
+            var empWin = new AddEmployeeWindow { DataContext = DataContext };
             empWin.ShowDialog();
         }
     }

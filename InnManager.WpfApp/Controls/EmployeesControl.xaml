@@ -4,91 +4,97 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls"
+             xmlns:local1="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
     <Grid>
+        <Grid x:Name="EmployeesPanel">
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-
-        <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <TextBlock Text="Employees" FontSize="35" FontWeight="Bold" Background="LightBlue" Grid.Row="0" Grid.ColumnSpan="2"/>
-
-        <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" Background="Linen">
-            <WrapPanel.Resources>
-                <Style TargetType="Button">
-                    <Setter Property="FontSize" Value="15"/>
-                    <Setter Property="Margin" Value="10"/>
-                    <Setter Property="Height" Value="25"/>
-                </Style>
-            </WrapPanel.Resources>
-            <Button Click="HandleNewEmployeeClick" Content="+ New Employee"/>
-            <Button Content="Edit"/>
-            <Button Content="Deactivate"/>
-            <Button Content="Reset Password"/>
-
-        </WrapPanel>
-
-        <TextBox Height="25" FontSize="15" Grid.Row="1" Grid.Column="1" Width="325" Text="Search employee by name, email, or position... "/>
-
-        <Grid Grid.ColumnSpan="2" Grid.Row="2" Background="LightBlue">
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="25"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="25"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Text="EmployeeID"/>
-            <TextBlock Text="First Name" Grid.Column="1"/>
-            <TextBlock Text="Last Name" Grid.Column="2"/>
-            <TextBlock Text="Position" Grid.Column="3"/>
-            <TextBlock Text="Email" Grid.Column="4"/>
-            <TextBlock Text="Phone" Grid.Column="5"/>
-            <TextBlock Text="Status" Grid.Column="6"/>
-            <TextBlock Text="Hire Date" Grid.Column="7"/>
+            <TextBlock Text="Employees" FontSize="35" FontWeight="Bold" Background="LightBlue" Grid.Row="0" Grid.ColumnSpan="2"/>
 
-            <DataGrid ItemsSource="{Binding Employees}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="None" Grid.Row="1" Grid.ColumnSpan="8">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Width="*" Binding="{Binding EmployeeID}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding FirstName}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding LastName}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Position}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Email}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding PhoneNumber}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Status}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding HireDate}"/>
-                </DataGrid.Columns>
-            </DataGrid>
+            <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" Background="Linen">
+                <WrapPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="FontSize" Value="15"/>
+                        <Setter Property="Margin" Value="10"/>
+                        <Setter Property="Height" Value="25"/>
+                    </Style>
+                </WrapPanel.Resources>
+                <Button Click="HandleNewEmployeeClick" Content="+ New Employee"/>
+                <Button Click="HandleEditClick" Content="Edit"/>
+                <Button Content="Deactivate"/>
+                <Button Content="Reset Password"/>
 
-            <TextBlock Grid.ColumnSpan="8" Grid.Row="2">
-                <TextBlock.Text>
-                    <MultiBinding StringFormat="{}Total Employees: {0}">
-                        <Binding Path="Employees.Count"/>
-                    </MultiBinding>
-                </TextBlock.Text>
-            </TextBlock>
+            </WrapPanel>
+
+            <TextBox Height="25" FontSize="15" Grid.Row="1" Grid.Column="1" Width="325" Text="Search employee by name, email, or position... "/>
+
+            <Grid Grid.ColumnSpan="2" Grid.Row="2" Background="LightBlue">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="25"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="EmployeeID"/>
+                <TextBlock Text="First Name" Grid.Column="1"/>
+                <TextBlock Text="Last Name" Grid.Column="2"/>
+                <TextBlock Text="Position" Grid.Column="3"/>
+                <TextBlock Text="Email" Grid.Column="4"/>
+                <TextBlock Text="Phone" Grid.Column="5"/>
+                <TextBlock Text="Status" Grid.Column="6"/>
+                <TextBlock Text="Hire Date" Grid.Column="7"/>
+
+                <DataGrid x:Name="EmployeesDataGrid" ItemsSource="{Binding Employees}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="None" Grid.Row="1" Grid.ColumnSpan="8">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Width="*" Binding="{Binding EmployeeID}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding FirstName}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding LastName}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding Position}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding Email}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding PhoneNumber}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding Status}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding HireDate}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.ColumnSpan="8" Grid.Row="2">
+                    <TextBlock.Text>
+                        <MultiBinding StringFormat="{}Total Employees: {0}">
+                            <Binding Path="Employees.Count"/>
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+
+            </Grid>
 
         </Grid>
 
+        <local1:EmployeeEditControl x:Name="EditControl" Visibility="Hidden"/>
     </Grid>
 
 </UserControl>

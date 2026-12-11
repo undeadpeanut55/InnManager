@@ -28,31 +28,31 @@
             <StackPanel Grid.Column="0">
 
                 <TextBlock Text="Employee ID"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding EmployeeID}"/>
 
                 <TextBlock Text="First Name"/>
-                <TextBox/>
+                <TextBox x:Name="FirstNameInput" Text="{Binding FirstName}"/>
 
                 <TextBlock Text="Last Name"/>
-                <TextBox/>
+                <TextBox x:Name="LastNameInput" Text="{Binding LastName}"/>
 
                 <TextBlock Text="Position"/>
-                <ComboBox/>
+                <ComboBox x:Name="PositionInput" SelectedItem="{Binding Position}"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
 
                 <TextBlock Text="Email"/>
-                <TextBox/>
+                <TextBox x:Name="EmailInput" Text="{Binding Email}"/>
 
                 <TextBlock Text="Phone"/>
-                <TextBox/>
+                <TextBox x:Name="PhoneInput" Text="{Binding PhoneNumber}"/>
 
                 <TextBlock Text="Hire Date"/>
-                <DatePicker/>
+                <DatePicker x:Name="DateInput" SelectedDate="{Binding HireDate}"/>
 
                 <TextBlock Text="Status"/>
-                <ComboBox/>
+                <ComboBox x:Name="StatusInput"/>
 
             </StackPanel>
 

@@ -4,90 +4,96 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls"
+             xmlns:local1="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
     <Grid>
+        <Grid x:Name="InvoicesPanel">
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-
-        <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <TextBlock Text="Invoices" FontSize="35" FontWeight="Bold" Background="LightBlue" Grid.Row="0" Grid.ColumnSpan="2"/>
-
-        <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" Background="Linen">
-            <WrapPanel.Resources>
-                <Style TargetType="Button">
-                    <Setter Property="FontSize" Value="15"/>
-                    <Setter Property="Margin" Value="10"/>
-                    <Setter Property="Height" Value="25"/>
-                </Style>
-            </WrapPanel.Resources>
-            <Button Click="HandleNewInvoiceClick" Content="+ New Invoice"/>
-            <Button Content="View"/>
-            <Button Content="Download"/>
-            <Button Content="Refresh"/>
-
-        </WrapPanel>
-
-        <TextBox Height="25" FontSize="15" Grid.Row="1" Grid.Column="1" Width="380" Text="Search invoice number, guest name or room number... "/>
-
-        <Grid Grid.ColumnSpan="2" Grid.Row="2" Background="LightBlue">
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="25"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="25"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Text="Invoice #"/>
-            <TextBlock Text="Guest Name" Grid.Column="1"/>
-            <TextBlock Text="Room Number" Grid.Column="2"/>
-            <TextBlock Text="Invoice Date" Grid.Column="3"/>
-            <TextBlock Text="Due Date" Grid.Column="4"/>
-            <TextBlock Text="Total Amount ($)" Grid.Column="5"/>
-            <TextBlock Text="Paid Amount ($)" Grid.Column="6"/>
-            <TextBlock Text="Status" Grid.Column="7"/>
+            <TextBlock Text="Invoices" FontSize="35" FontWeight="Bold" Background="LightBlue" Grid.Row="0" Grid.ColumnSpan="2"/>
 
-            <DataGrid Grid.Row="1" Grid.ColumnSpan="8" AutoGenerateColumns="False" HeadersVisibility="None" ItemsSource="{Binding Invoices}" IsReadOnly="True"> 
-                <DataGrid.Columns>
-                    <DataGridTextColumn Width="*" Binding="{Binding InvoiceNumber}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding GuestName}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding RoomNumber}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding InvoiceDate}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding DueDate}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding TotalCharges}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding TotalPayments}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Status}"/>
-                </DataGrid.Columns>
-            </DataGrid>
+            <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" Background="Linen">
+                <WrapPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="FontSize" Value="15"/>
+                        <Setter Property="Margin" Value="10"/>
+                        <Setter Property="Height" Value="25"/>
+                    </Style>
+                </WrapPanel.Resources>
+                <Button Click="HandleNewInvoiceClick" Content="+ New Invoice"/>
+                <Button Click="HandleViewClick" Content="View"/>
+                <Button Content="Download"/>
+                <Button Content="Refresh"/>
 
-            <TextBlock Grid.ColumnSpan="8" Grid.Row="2">
-                <TextBlock.Text>
-                    <MultiBinding StringFormat="{}Total Invoices: {0}">
-                        <Binding Path="Invoices.Count"/>
-                    </MultiBinding>
-                </TextBlock.Text>
-            </TextBlock>
+            </WrapPanel>
 
+            <TextBox Height="25" FontSize="15" Grid.Row="1" Grid.Column="1" Width="380" Text="Search invoice number, guest name or room number... "/>
+
+            <Grid Grid.ColumnSpan="2" Grid.Row="2" Background="LightBlue">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="25"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Invoice #"/>
+                <TextBlock Text="Guest Name" Grid.Column="1"/>
+                <TextBlock Text="Room Number" Grid.Column="2"/>
+                <TextBlock Text="Invoice Date" Grid.Column="3"/>
+                <TextBlock Text="Due Date" Grid.Column="4"/>
+                <TextBlock Text="Total Amount ($)" Grid.Column="5"/>
+                <TextBlock Text="Paid Amount ($)" Grid.Column="6"/>
+                <TextBlock Text="Status" Grid.Column="7"/>
+
+                <DataGrid x:Name="InvoicesDataGrid" Grid.Row="1" Grid.ColumnSpan="8" AutoGenerateColumns="False" HeadersVisibility="None" ItemsSource="{Binding Invoices}" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Width="*" Binding="{Binding InvoiceNumber}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding GuestName}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding RoomNumber}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding InvoiceDate}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding DueDate}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding TotalCharges}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding TotalPayments}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding Status}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.ColumnSpan="8" Grid.Row="2">
+                    <TextBlock.Text>
+                        <MultiBinding StringFormat="{}Total Invoices: {0}">
+                            <Binding Path="Invoices.Count"/>
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+
+            </Grid>
         </Grid>
+
+        <local1:InvoiceViewControl x:Name="ViewControl" Visibility="Hidden"/>
 
     </Grid>
 

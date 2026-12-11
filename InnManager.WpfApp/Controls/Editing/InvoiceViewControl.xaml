@@ -9,13 +9,13 @@
     <DockPanel Background="Azure">
         <StackPanel DockPanel.Dock="Top">
 
-            <Button Content="&lt;- Back to Invoices"/>
+            <Button Click="HandleBackClick" Content="&lt;- Back to Invoices"/>
             <TextBlock Text="Invoice Details"/>
 
         </StackPanel>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Content="Back to Invoices"/>
+            <Button Click="HandleBackClick" Content="Back to Invoices"/>
         </WrapPanel>
 
         <Grid>
@@ -27,32 +27,32 @@
             <StackPanel Grid.Column="0">
 
                 <TextBlock Text="Invoice #"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding InvoiceNumber, Mode=OneWay}"/>
 
                 <TextBlock Text="Guest Name"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding GuestName, Mode=OneWay}"/>
 
                 <TextBlock Text="Room Number"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding RoomNumber, Mode=OneWay}"/>
 
                 <TextBlock Text="Invoice Date"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding InvoiceDate, Mode=OneWay}"/>
 
                 <TextBlock Text="Due Date"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding DueDate, Mode=OneWay}"/>
 
             </StackPanel>
 
             <StackPanel Grid.Column="1">
 
                 <TextBlock Text="Total Amount ($)"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding TotalCharges, Mode=OneWay}"/>
 
                 <TextBlock Text="Paid Amount ($)"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding TotalPayments, Mode=OneWay}"/>
 
                 <TextBlock Text="Status"/>
-                <TextBox/>
+                <TextBox IsReadOnly="True" Text="{Binding Status, Mode=OneWay}"/>
 
             </StackPanel>
 

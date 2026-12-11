@@ -50,10 +50,6 @@ namespace InnManager.WpfApp.Controls.Editing
             }
             if (decimal.TryParse(PriceInput.Text, out decimal price) && price > 0)
             {
-
-
-
-
                 if (DataContext is Services.Service service)
                 {
                     if (IsAvailableInput.SelectedItem.ToString() == "Yes")

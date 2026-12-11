@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.RightsManagement;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,9 +19,20 @@ namespace InnManager.WpfApp.Controls.Editing
     /// </summary>
     public partial class InvoiceViewControl : UserControl
     {
+        public event EventHandler? BackRequested;
+
+
         public InvoiceViewControl()
         {
             InitializeComponent();
         }
+
+        public void HandleBackClick(object? sender, RoutedEventArgs e)
+        {
+
+
+            BackRequested?.Invoke(this, EventArgs.Empty);
+        }
+
     }
 }

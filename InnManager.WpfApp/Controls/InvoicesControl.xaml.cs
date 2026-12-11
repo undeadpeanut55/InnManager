@@ -19,9 +19,31 @@ namespace InnManager.WpfApp.Controls
     /// </summary>
     public partial class InvoicesControl : UserControl
     {
+
         public InvoicesControl()
         {
             InitializeComponent();
+
+            ViewControl.BackRequested += HandleBackRequested;
+            IsVisibleChanged += HandleControlChange;
+        }
+
+        public void HandleControlChange(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if(e.NewValue is bool isVis && isVis && ViewControl.Visibility == Visibility.Visible)
+            {
+                ViewControl.Visibility = Visibility.Hidden;
+                InvoicesPanel.Visibility = Visibility.Visible;
+            }
+        }
+
+        public void HandleBackRequested(object? sender, EventArgs e)
+        {
+            if(sender is Editing.InvoiceViewControl invCtrl)
+            {
+                invCtrl.Visibility = Visibility.Hidden;
+                InvoicesPanel.Visibility = Visibility.Visible;
+            }
         }
 
         public void HandleNewInvoiceClick(object sender, RoutedEventArgs e)
@@ -29,6 +51,17 @@ namespace InnManager.WpfApp.Controls
             var invoiceWindow = new AddInvoiceWindow();
             invoiceWindow.DataContext = DataContext;
             invoiceWindow.ShowDialog();
+        }
+
+        public void HandleViewClick(object sender, RoutedEventArgs e)
+        {
+            if (InvoicesDataGrid.SelectedItem is Billing.Invoice inv)
+            {
+                ViewControl.DataContext = inv;
+                ViewControl.Visibility = Visibility.Visible;
+                InvoicesPanel.Visibility = Visibility.Hidden;
+            
+            }
         }
     }
 }

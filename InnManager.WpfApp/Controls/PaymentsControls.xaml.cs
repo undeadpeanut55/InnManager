@@ -23,19 +23,52 @@ namespace InnManager.WpfApp.Controls
         public PaymentsControls()
         {
             InitializeComponent();
+
+            IsVisibleChanged += HandleControlChange;
+            RefundControl.BackRequested += HandleBackRequested;
+            RefundControl.ConfirmRequested += HandleBackRequested;
         }
 
+        public void HandleBackRequested(object? sender, EventArgs e)
+        {
+            if(sender is Editing.PaymentRefundControl refCtrl)
+            {
+                refCtrl.Visibility = Visibility.Hidden;
+                PaymentsPanel.Visibility = Visibility.Visible;
+            }
+        }
+
+        public void HandleViewClick(object sender, RoutedEventArgs e)
+        {
+            if(PaymentsDataGrid.SelectedItem is PaymentWithInvoice pwi)
+            {
+                RefundControl.DataContext = pwi;
+                RefundControl.Visibility = Visibility.Visible;
+                PaymentsPanel.Visibility = Visibility.Hidden;
+            }
+        }
+
+        public void HandleControlChange(object? sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (e.NewValue is bool isVis && isVis && RefundControl.Visibility == Visibility.Visible)
+            {
+                RefundControl.Visibility = Visibility.Hidden;
+                PaymentsPanel.Visibility = Visibility.Visible;
+            }
+        }
 
         
 
         public void HandleNewPaymentClick(object sender, RoutedEventArgs e)
         {
-            var win = new AddPaymentWindow();
-            win.DataContext = this;
+            var win = new AddPaymentWindow
+            {
+                DataContext = this
+            };
             win.ShowDialog();
         }
 
-        public ObservableCollection<PaymentsWithInvoice> WithInvoices
+        public ObservableCollection<PaymentWithInvoice> WithInvoices
         {
             get
             {
@@ -56,30 +89,24 @@ namespace InnManager.WpfApp.Controls
 
         private bool structSet = false;
 
-        public struct PaymentsWithInvoice
+        public struct PaymentWithInvoice(Billing.Payment payment, Billing.Invoice invoice)
         {
-            public PaymentsWithInvoice(Billing.Payment payment, Billing.Invoice invoice)
-            {
-                Payment = payment;
-                Invoice = invoice;
-            }
-
-            public Billing.Payment Payment { get; set; }
-            public Billing.Invoice Invoice { get; set; }
+            public Billing.Payment Payment { get; set; } = payment;
+            public Billing.Invoice Invoice { get; set; } = invoice;
         }
 
-        public ObservableCollection<PaymentsWithInvoice> InitializeWithInvoices()
+        public ObservableCollection<PaymentWithInvoice> InitializeWithInvoices()
         {
-            ObservableCollection<PaymentsWithInvoice> result = new ObservableCollection<PaymentsWithInvoice>();
+            var result = new ObservableCollection<PaymentWithInvoice>();
             if(DataContext is Hotels.Hotel hotel)
             {
                 foreach(Billing.Invoice invoice in hotel.Invoices)
                 {
                     foreach(Billing.BillingRecord record in invoice.BillingRecords)
                     {
-                        if(record is Billing.Payment)
+                        if(record is Billing.Payment payment)
                         {
-                            result.Add(new PaymentsWithInvoice((Billing.Payment)record, invoice));
+                            result.Add(new PaymentWithInvoice(payment, invoice));
                         }
                     }
                 }

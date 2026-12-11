@@ -48,11 +48,11 @@ namespace InnManager.WpfApp.Windows
                                     Amount = amount,
                                     Date = date,
                                     PaymentMethod = paymentMethod,
-                                    IsProcessed = true
+                                    IsProcessed = true,
+                                    ReferenceNumber = "PAY" + invoice.InvoiceNumber.Substring(3, 8)
                                 };
 
-                                payment.ReferenceNumber = "PAY" + invoice.InvoiceNumber.Substring(3, 8);
-                                switch (paymentMethod)
+                                    switch (paymentMethod)
                                 {
                                     case InnManager.Enums.PaymentMethod.CreditCard: payment.ReferenceNumber += "CC"; break;
                                     case InnManager.Enums.PaymentMethod.Cash: payment.ReferenceNumber += "CASH"; break;
@@ -63,7 +63,7 @@ namespace InnManager.WpfApp.Windows
                                 }
                                 invoice.AddRecord(payment);
                                 hotel.Payments.Add(payment);
-                                    payCtrl.WithInvoices.Add(new Controls.PaymentsControls.PaymentsWithInvoice(payment, invoice));
+                                    payCtrl.WithInvoices.Add(new Controls.PaymentsControls.PaymentWithInvoice(payment, invoice));
                             }
                             else { OpenInvalidDataWindow("Invalid Date Selected"); return; }
                         }

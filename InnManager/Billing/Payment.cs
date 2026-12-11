@@ -39,15 +39,26 @@ namespace InnManager.Billing
             }
         } = PaymentMethod.Cash;
 
+        public override bool IsProcessed
+        {
+            get;
+            set
+            {
+                field = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsProcessed)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Status)));
+            }
+        } = false;
+
         public string Status
         {
             get
             {
                 if (IsProcessed)
                 {
-                    return "Processed";
+                    return "Completed";
                 }
-                return "Unprocessed";
+                return "Refunded";
             }
         }
 

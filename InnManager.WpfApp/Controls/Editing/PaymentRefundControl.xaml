@@ -28,28 +28,28 @@
             <StackPanel Grid.Column="0">
 
                 <TextBlock Text="Invoice Number"/>
-                <TextBox IsReadOnly="True" Text="{Binding }"/>
+                <TextBox IsReadOnly="True" Text="{Binding Invoice.InvoiceNumber, Mode=OneWay}"/>
 
                 <TextBlock Text="Guest Name"/>
-                <TextBox IsReadOnly="True" Text="{Binding }"/>
+                <TextBox IsReadOnly="True" Text="{Binding Invoice.GuestName, Mode=OneWay}"/>
 
                 <TextBlock Text="Payment Date"/>
-                <TextBox IsReadOnly="True" Text="{Binding Date}"/>
+                <TextBox IsReadOnly="True" Text="{Binding Payment.Date, Mode=OneWay}"/>
 
                 <TextBlock Text="Payment Method"/>
-                <TextBox IsReadOnly="True" Text="{Binding PaymentMethod}"/>
+                <TextBox IsReadOnly="True" Text="{Binding Payment.PaymentMethod, Mode=OneWay}"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
 
                 <TextBlock Text="Amount ($)"/>
-                <TextBox IsReadOnly="True" Text="{Binding Amount}"/>
+                <TextBox IsReadOnly="True" Text="{Binding Payment.Amount, Mode=OneWay}"/>
 
                 <TextBlock Text="Status"/>
-                <TextBox IsReadOnly="True" Text="{Binding Status}"/>
+                <TextBox IsReadOnly="True" Text="{Binding Payment.Status, Mode=OneWay}"/>
 
                 <TextBlock Text="Reference Number"/>
-                <TextBox IsReadOnly="True" Text="{Binding ReferenceNumber}"/>
+                <TextBox IsReadOnly="True" Text="{Binding Payment.ReferenceNumber, Mode=OneWay}"/>
 
             </StackPanel>
 

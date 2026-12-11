@@ -55,7 +55,7 @@ namespace InnManager.Billing
         /// <summary>
         /// If the record is processed
         /// </summary>
-        public bool IsProcessed
+        public virtual bool IsProcessed
         {
             get;
             set

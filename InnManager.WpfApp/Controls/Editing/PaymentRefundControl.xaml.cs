@@ -18,6 +18,9 @@ namespace InnManager.WpfApp.Controls.Editing
     /// </summary>
     public partial class PaymentRefundControl : UserControl
     {
+        public event EventHandler? BackRequested;
+        public event EventHandler? ConfirmRequested;
+
         public PaymentRefundControl()
         {
             InitializeComponent();
@@ -26,11 +29,33 @@ namespace InnManager.WpfApp.Controls.Editing
         public void HandleBackClick(object sender, RoutedEventArgs e)
         {
 
+
+            BackRequested?.Invoke(this, EventArgs.Empty);
         }
 
         public void HandleConfirmClick(object sender, RoutedEventArgs e)
         {
+            if (DataContext is PaymentsControls.PaymentWithInvoice piw)
+            {
+                if (piw.Payment.IsProcessed)
+                {
+                    piw.Payment.IsProcessed = false;
+                    ConfirmRequested?.Invoke(this, EventArgs.Empty);
+                }
+                else
+                {
+                    OpenDataInvalidWindow("Payment is Already Refunded");
+                }
 
+            }
+
+        }
+
+        private void OpenDataInvalidWindow(string text)
+        {
+            var diw = new Windows.DataInvalidWindow();
+            diw.DescriptionBlock.Text = text;
+            diw.ShowDialog();
         }
     }
 }

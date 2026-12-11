@@ -4,82 +4,88 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls"
+             xmlns:local1="clr-namespace:InnManager.WpfApp.Controls.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
     <Grid>
+        <Grid x:Name="HousekeepingPanel">
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-
-        <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <TextBlock Text="Housekeeping" FontSize="35" FontWeight="Bold" Background="LightBlue" Grid.Row="0" Grid.ColumnSpan="2"/>
-
-        <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" Background="Linen">
-            <WrapPanel.Resources>
-                <Style TargetType="Button">
-                    <Setter Property="FontSize" Value="15"/>
-                    <Setter Property="Margin" Value="10"/>
-                    <Setter Property="Height" Value="25"/>
-                </Style>
-            </WrapPanel.Resources>
-            <Button Click="HandleNewTaskClick" Content="+ New Task"/>
-            <Button Content="Edit"/>
-            <Button Content="Delete"/>
-            <Button Content="Refresh"/>
-
-        </WrapPanel>
-
-        <TextBox Height="25" FontSize="15" Grid.Row="1" Grid.Column="1" Width="305" Text="Search room number, description, or staff... "/>
-
-        <Grid Grid.ColumnSpan="2" Grid.Row="2" Background="LightBlue">
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="25"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="25"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Text="Room Number"/>
-            <TextBlock Text="Description" Grid.Column="1"/>
-            <TextBlock Text="Assigned Staff" Grid.Column="2"/>
-            <TextBlock Text="Scheduled Date" Grid.Column="3"/>
-            <TextBlock Text="Status" Grid.Column="4"/>
+            <TextBlock Text="Housekeeping" FontSize="35" FontWeight="Bold" Background="LightBlue" Grid.Row="0" Grid.ColumnSpan="2"/>
 
-            <DataGrid ItemsSource="{Binding HousekeepingTasks}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="None" Grid.Row="1" Grid.ColumnSpan="5">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Width="*" Binding="{Binding RoomNumber}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Description}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding AssignedStaff}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding ScheduledDate}"/>
-                    <DataGridTextColumn Width="*" Binding="{Binding Status}"/>
-                </DataGrid.Columns>
-            </DataGrid>
+            <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" Background="Linen">
+                <WrapPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="FontSize" Value="15"/>
+                        <Setter Property="Margin" Value="10"/>
+                        <Setter Property="Height" Value="25"/>
+                    </Style>
+                </WrapPanel.Resources>
+                <Button Click="HandleNewTaskClick" Content="+ New Task"/>
+                <Button Click="HandleEditClick" Content="Edit"/>
+                <Button Content="Delete"/>
+                <Button Content="Refresh"/>
 
-            <TextBlock Grid.ColumnSpan="8" Grid.Row="2">
-                <TextBlock.Text>
-                    <MultiBinding StringFormat="{}Total Tasks: {0}">
-                        <Binding Path="HousekeepingTasks.Count"/>
-                    </MultiBinding>
-                </TextBlock.Text>
-            </TextBlock>
+            </WrapPanel>
+
+            <TextBox Height="25" FontSize="15" Grid.Row="1" Grid.Column="1" Width="305" Text="Search room number, description, or staff... "/>
+
+            <Grid Grid.ColumnSpan="2" Grid.Row="2" Background="LightBlue">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="25"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Room Number"/>
+                <TextBlock Text="Description" Grid.Column="1"/>
+                <TextBlock Text="Assigned Staff" Grid.Column="2"/>
+                <TextBlock Text="Scheduled Date" Grid.Column="3"/>
+                <TextBlock Text="Status" Grid.Column="4"/>
+
+                <DataGrid x:Name="HousekeepingDataGrid" ItemsSource="{Binding HousekeepingTasks}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="None" Grid.Row="1" Grid.ColumnSpan="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Width="*" Binding="{Binding RoomNumber}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding Description}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding AssignedStaff}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding ScheduledDate}"/>
+                        <DataGridTextColumn Width="*" Binding="{Binding Status}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.ColumnSpan="8" Grid.Row="2">
+                    <TextBlock.Text>
+                        <MultiBinding StringFormat="{}Total Tasks: {0}">
+                            <Binding Path="HousekeepingTasks.Count"/>
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+
+            </Grid>
 
         </Grid>
 
+        <local1:HousekeepingEditControl x:Name="EditControl" Visibility="Hidden"/>
     </Grid>
 
 </UserControl>

@@ -4,19 +4,20 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:InnManager.WpfApp.Controls.Editing"
+             xmlns:local1="clr-namespace:InnManager.WpfApp.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="880">
     <DockPanel Background="Azure">
         <StackPanel DockPanel.Dock="Top">
 
-            <Button Content="&lt;- Back to Housekeeping"/>
+            <Button Click="HandleBackClick" Content="&lt;- Back to Housekeeping"/>
             <TextBlock Text="Edit Housekeeping Task"/>
 
         </StackPanel>
 
         <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-            <Button Content="Save"/>
-            <Button Content="Back to Housekeeping"/>
+            <Button Click="HandleSaveClick" Content="Save"/>
+            <Button Click="HandleBackClick" Content="Back to Housekeeping"/>
         </WrapPanel>
 
         <Grid>
@@ -28,22 +29,22 @@
             <StackPanel Grid.Column="0">
 
                 <TextBlock Text="Room Number"/>
-                <ComboBox/>
+                <ComboBox x:Name="RoomInput" ItemsSource="{Binding DataContext.Rooms, RelativeSource={RelativeSource AncestorType={x:Type local1:HousekeepingControl}}}"/>
 
                 <TextBlock Text="Description"/>
-                <TextBox/>
+                <TextBox x:Name="DescriptionInput" Text="{Binding Description}"/>
 
                 <TextBlock Text="Assigned Staff"/>
-                <ComboBox/>
+                <ComboBox x:Name="AssignedStaffInput" ItemsSource="{Binding DataContext.Employees, RelativeSource={RelativeSource AncestorType={x:Type local1:HousekeepingControl}}}"/>
 
                 <TextBlock Text="Scheduled Date"/>
-                <DatePicker/>
+                <DatePicker x:Name="DateInput" SelectedDate="{Binding ScheduledDate}"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1">
 
                 <TextBlock Text="Status"/>
-                <ComboBox/>
+                <ComboBox x:Name="StatusInput"/>
 
             </StackPanel>
 

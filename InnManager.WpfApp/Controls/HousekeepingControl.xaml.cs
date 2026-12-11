@@ -19,9 +19,50 @@ namespace InnManager.WpfApp.Controls
     /// </summary>
     public partial class HousekeepingControl : UserControl
     {
+        public event EventHandler? OpenEdit;
+
         public HousekeepingControl()
         {
+     
             InitializeComponent();
+
+            OpenEdit += EditControl.HandleOpenEdit;
+
+            EditControl.BackRequested += HandleBackRequested;
+            EditControl.SaveRequested += HandleBackRequested;
+
+            IsVisibleChanged += HandleControlChange;
+        }
+
+        public void HandleEditClick(object sender, RoutedEventArgs e)
+        {
+            if(HousekeepingDataGrid.SelectedItem is Housekeeping.HousekeepingTask task)
+            {
+                EditControl.DataContext = task;
+                EditControl.Visibility = Visibility.Visible;
+                HousekeepingPanel.Visibility = Visibility.Hidden;
+
+                OpenEdit?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public void HandleBackRequested(object? sender, EventArgs e)
+        {
+            if(sender is Editing.HousekeepingEditControl editCtrl)
+            {
+                editCtrl.Visibility = Visibility.Hidden;
+                HousekeepingPanel.Visibility= Visibility.Visible;
+            }
+        }
+
+        public void HandleControlChange(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if(EditControl.Visibility == Visibility.Visible && e.NewValue is bool isVis && isVis)
+            {
+                EditControl.Visibility= Visibility.Hidden;
+                HousekeepingPanel.Visibility = Visibility.Visible;
+                EditControl.ReassignValues();
+            }
         }
 
         public void HandleNewTaskClick(object? sender, RoutedEventArgs e)
